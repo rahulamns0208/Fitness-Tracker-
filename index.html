@@ -190,38 +190,39 @@ details{margin-top:10px}summary{padding:6px 0}
 .phase-badge.ecc{color:#a78bfa;border-color:rgba(167,139,250,.5)}
 .anim-bar{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:7px}
 .anim-btn{
-  font:inherit;font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:9px;
-  border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;
-}
-.anim-btn.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
-.cue-steps{text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:12.2px}
-.cue-step{padding:5px 8px;border-radius:8px;margin:3px 0;border-left:3px solid transparent;transition:background .15s ease,border-color .15s ease}
-.cue-step.active{background:var(--glow);border-left-color:var(--ac);font-weight:600}
-.pdf-meta{text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:9px 11px;margin-bottom:9px;font-size:12px;line-height:1.45}
-.do-avoid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;margin-bottom:12px;font-size:11.5px}
-.do-box{background:rgba(23,165,102,.10);border:1px solid rgba(23,165,102,.32);border-radius:10px;padding:8px}
-.avoid-box{background:rgba(224,89,42,.10);border:1px solid rgba(224,89,42,.32);border-radius:10px;padding:8px}
+// Weekly Split Schedule starting Tuesday Dec 1, 2026
+var WK = {
+  2: ['Chest & Triceps (17 exercises)', '13 BODYCRAFT Chest presses/flyes + 4 Triceps exercises'],
+  3: ['Back & Biceps (11 exercises)', '7 BODYCRAFT Back rows/pulldowns/pullovers + 4 Biceps curls'],
+  4: ['Rest + Walk (Active Recovery)', '8,000–10,000 steps outdoor/treadmill walk, mobility & hydration'],
+  5: ['Legs & Shoulders (22 exercises)', '8 BODYCRAFT Leg moves + 11 Shoulder moves + 3 Functional drills'],
+  6: ['Arms & Abs (12 exercises)', '8 BODYCRAFT Arms (4 Biceps + 4 Triceps) + 4 Core/Abs exercises'],
+  0: ['Full Rest Day', 'Complete muscle recovery, weekly weigh-in & waist check, bulk meal prep'],
+  1: ['Cardio & Kegel (Monday)', 'Brisk walk/run/cycling cardio + Pelvic Floor Kegel routine (Veg day)']
+};
 
-@media print{
-  body{background:#fff!important;color:#111!important}
-  nav,#ts,#md,.b,input[type=date]{display:none!important}
-  .wrap{max-width:none;padding:0}
-  .card,.hero{box-shadow:none;break-inside:avoid;border:1px solid #ddd}
-  .hero{color:#111;background:#eee!important}
-}
-</style>
-</head>
-<body>
-<div class="wrap"><div id="v"></div></div>
-<nav id="nav"></nav>
-<div id="md" onclick="if(event.target===this)cm()"></div>
-<div id="ts"></div>
-
-<script>
-// Core State & Storage Setup (Starts Today: Tuesday, Dec 1, 2026 = Day 1 of 180)
-var K = 'fit_tracker_bodycraft_v1';
-var DEFAULT_START = '2026-12-01';
-var DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+// Daily Schedule & Alarms tailored to Tue/Wed/Fri/Sat strength + Thu Walk + Sun Full Rest + Mon Cardio & Kegel
+var AL = [
+  {id:'a1', t:'06:45', e:'⏰', n:'Wake up', m:'Drink a glass of water, quick stretch. Up and at it!'},
+  {id:'a2', t:'06:55', e:'🍱', n:'Grab your packed box', m:'Breakfast, lunch, snack, water bottle, creatine.'},
+  {id:'a3', t:'07:15', e:'👔', n:'Get dressed', m:'25 minutes left to be ready.'},
+  {id:'a4', t:'07:40', e:'🚪', n:'Ready, leave now', m:'Bag, earphones, ID, food box. Go!'},
+  {id:'a5', t:'09:00', e:'🍳', n:'Breakfast time', m:'Eat your packed breakfast and take creatine (3–5 g).'},
+  {id:'a6', t:'10:30', e:'🥜', n:'Mid-morning snack', m:'Fruit plus nuts or roasted chana.'},
+  {id:'a7', t:'11:45', e:'💧', n:'Water check', m:'Finish glass number 5 or 6 by now.'},
+  {id:'a8', t:'13:00', e:'🍛', n:'Lunch', m:'Protein first, then carbs. Eat slowly.'},
+  {id:'a9', t:'14:00', e:'🚶', n:'Walk 10 minutes', m:'Short walk after lunch and drink water.'},
+  {id:'a10', t:'15:30', e:'💧', n:'Water check', m:'Aim for 9 glasses by evening.'},
+  {id:'a11', t:'16:30', e:'🥤', n:'Evening protein', m:'Whey, boiled eggs, sprouts or curd.'},
+  {id:'a12', t:'19:00', e:'🏁', n:'Work done, head out', m:'Walk or take stairs where you can.'},
+  {id:'a13', t:'19:45', e:'🏋️', n:'BODYCRAFT Strength Training', m:'Select your exercises for today and log sets, weight & reps.', days:[2, 3, 5, 6]},
+  {id:'a14', t:'19:45', e:'🚶', n:'Thursday Rest + Walk', m:'Active recovery: hit 8,000–10,000 brisk walking steps & stretch.', days:[4]},
+  {id:'a15', t:'19:45', e:'🏃', n:'Monday Cardio & Kegel Session', m:'Complete 30–45 min cardio + 3×10–15 Pelvic Floor Kegel holds.', days:[1]},
+  {id:'a16', t:'21:15', e:'🍽️', n:'Dinner', m:'Protein plus roti or rice plus sabzi.'},
+  {id:'a17', t:'22:00', e:'🍱', n:'Prep tomorrow’s box', m:'Pack breakfast, lunch and snack for the office.'},
+  {id:'a18', t:'22:45', e:'😴', n:'Sleep time', m:'Phone down. 8 hours = muscle growth.'},
+  {id:'a19', t:'08:00', e:'⚖️', n:'Sunday Full Rest, Weigh-in & Prep', m:'Complete rest day: log weight & waist in Report, then prep meals.', days:[0]}
+];
 var WEEK_ORDER = [2, 3, 4, 5, 6, 0, 1]; // Tue -> Wed -> Thu -> Fri -> Sat -> Sun -> Mon
 
 function pad(n) { return String(n).padStart(2, '0'); }
@@ -584,7 +585,7 @@ function today() {
   var l = L(), n = new Date(), h = n.getHours(), w = dow(), day = journeyDay(date), nx = nextAl();
   var s = '<div class="hero">' +
     '<h1>' + (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', champ 👋</h1>' +
-    '<div class="s">Day ' + day + ' of 180 · ' + weekCnt() + '/4 lifting + 3 walk recovery days</div>' +
+    '<div class="s">Day ' + day + ' of 180 · ' + weekCnt() + '/4 lifting + Thu Walk &amp; Mon Cardio/Kegel</div>' +
     '<span class="chip">' + (isVeg(w) ? '🥬 Veg day' : '🍗 Non-veg day') + '</span>' +
     '<span class="chip">' + (S.master ? '🔔 Alarms on' : '🔕 Alarms off') + '</span>' +
     '<div class="jb"><i style="width:' + (day / 1.8) + '%"></i></div>' +
@@ -616,7 +617,7 @@ function today() {
   s += '<div class="card"><h2>Checklist</h2>' +
     ck('pack', '🍱 Packed tomorrow’s box') +
     ck('creatine', '💊 Creatine 3–5 g taken') +
-    ck('workout', '🏋️ Workout / Rest + Walk done') +
+    ck('workout', '🏋️ Today’s Workout / Walk / Kegel done') +
     '<div class="mu">Log food in the Food tab. Calories and protein add up automatically.</div>' +
   '</div>';
 
@@ -627,7 +628,7 @@ function today() {
 // SCHEDULE TAB
 function sched() {
   var n = new Date(), nm = n.getHours() * 60 + n.getMinutes(), w = n.getDay();
-  var s = '<div class="hero"><h1>⏰ Daily schedule</h1><div class="s">Tue Chest &amp; Core · Wed Rest+Walk · Thu Back &amp; Biceps · Fri Rest+Walk · Sat Shoulders &amp; Triceps · Sun Legs &amp; Functional · Mon Rest+Walk</div></div><div class="card">';
+  var s = '<div class="hero"><h1>⏰ Daily schedule</h1><div class="s">Tue Chest+Tri · Wed Back+Bi · Thu Rest+Walk · Fri Legs+Sh · Sat Arms+Abs · Sun Full Rest · Mon Cardio+Kegel</div></div><div class="card">';
   AL.slice().sort(function(a, b) { return mins(a.t) - mins(b.t); }).forEach(function(a) {
     var isPast = mins(a.t) < nm && (!a.days || a.days.indexOf(w) >= 0);
     s += '<div class="tl' + (isPast ? ' pst' : '') + '">' +
@@ -657,14 +658,18 @@ function wkTable() {
 
 function tp() {
   var w = dow();
-  var isRestWalk = (w === 3 || w === 5 || w === 1);
-  var timeHint = isRestWalk ? 'Rest + Walk (8k–10k steps)' : 'BODYCRAFT Training (7:45 pm)';
+  var badge = 'BODYCRAFT Training (7:45 pm)';
+  var icon = '🏋️ ';
+  var btnLabel = 'Select today’s exercises';
+  if (w === 4) { badge = 'Rest + Walk (8k–10k steps)'; icon = '🚶 '; btnLabel = 'Open Rest + Walk plan'; }
+  else if (w === 0) { badge = 'Full Rest & Meal Prep'; icon = '🧘 '; btnLabel = 'View Sunday Recovery'; }
+  else if (w === 1) { badge = 'Cardio & Kegel (7:45 pm)'; icon = '🏃 '; btnLabel = 'Open Cardio & Kegel'; }
   return '<div class="card"><h2>📌 Today’s plan</h2>' +
-    '<div class="row"><b>' + (isRestWalk ? '🚶 ' : '🏋️ ') + WK[w][0] + '</b><span class="mu">' + timeHint + '</span></div>' +
+    '<div class="row"><b>' + icon + WK[w][0] + '</b><span class="mu">' + badge + '</span></div>' +
     '<div class="row"><b>' + (isVeg(w) ? '🥬 Veg day' : '🍗 Non-veg day') + '</b></div>' +
     '<div class="mu" style="font-size:13px">🍳 ' + MENU[w][0] + '<br>🍛 ' + MENU[w][2] + '<br>🍽️ ' + MENU[w][4] + '</div>' +
     '<div class="row">' +
-      '<button class="b" onclick="tab=\'workout\';show()">' + (isRestWalk ? 'Open Walk & Recovery' : 'Select today’s exercises') + '</button>' +
+      '<button class="b" onclick="tab=\'workout\';show()">' + btnLabel + '</button>' +
       '<button class="b g" onclick="tab=\'diet\';show()">Open food log</button>' +
     '</div></div>';
 }
@@ -1273,6 +1278,37 @@ function gymScene(pose, phase) {
       break;
     }
 
+    // CARDIO RUN / CYCLING
+    case 'cardio': {
+      var r1 = lerp(154, 86);
+      var r2 = lerp(86, 154);
+      var leanY = lerp(34, 30);
+      body =
+        '<line x1="68" y1="34" x2="172" y2="34" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="' + arr + '" opacity="0.7"/>' +
+        '<ellipse cx="118" cy="68" rx="' + (22 * pulseScale).toFixed(1) + '" ry="' + (16 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<circle cx="132" cy="' + leanY + '" r="8.5" fill="' + sk + '"/>' +
+        '<line x1="126" y1="38" x2="112" y2="66" stroke="' + tk + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<polyline points="122,44 144,50 154,38" stroke="' + sk + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+        '<polyline points="112,66 ' + r1 + ',84 ' + (r1 - 10) + ',112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+        '<polyline points="112,66 ' + r2 + ',82 ' + (r2 + 8) + ',110" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>';
+      break;
+    }
+
+    // PELVIC FLOOR & KEGEL EXERCISE (Animated Diaphragmatic Breath + Pelvic Floor Lift & Release)
+    case 'kegel': {
+      var pfLift = lerp(92, 82);
+      var chestExp = lerp(14, 17);
+      body =
+        '<rect x="64" y="106" width="128" height="7" rx="3.5" fill="#334155"/>' +
+        '<line x1="184" y1="94" x2="184" y2="76" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.8"/>' +
+        '<ellipse cx="122" cy="' + pfLift + '" rx="' + (19 * pulseScale).toFixed(1) + '" ry="' + (11 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<circle cx="80" cy="96" r="8.5" fill="' + sk + '"/>' +
+        '<path d="M88 94 Q108 ' + (98 - chestExp) + ' 132 95 L132 104 L88 104 Z" fill="' + tk + '"/>' +
+        '<path d="M114 ' + pfLift + ' Q124 ' + (pfLift - 8) + ' 134 ' + pfLift + '" stroke="#fb923c" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+        '<polyline points="132,98 154,72 174,104" stroke="#1e293b" stroke-width="9.5" fill="none" stroke-linecap="round"/>';
+      break;
+    }
+
     default:
       body =
         '<ellipse cx="120" cy="60" rx="' + (20 * pulseScale).toFixed(1) + '" ry="' + (16 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
@@ -1295,13 +1331,13 @@ function pillClass(m) {
   if (k.indexOf('shoulder') >= 0) return 'p-shoulders';
   if (k.indexOf('core') >= 0 || k.indexOf('abs') >= 0) return 'p-core';
   if (k.indexOf('functional') >= 0 || k.indexOf('sport') >= 0) return 'p-functional';
-  if (k.indexOf('walk') >= 0 || k.indexOf('recovery') >= 0) return 'p-walk';
+  if (k.indexOf('walk') >= 0 || k.indexOf('recovery') >= 0 || k.indexOf('cardio') >= 0 || k.indexOf('kegel') >= 0 || k.indexOf('rest') >= 0) return 'p-walk';
   return 'p-custom';
 }
 
-// ALL 52 EXERCISES FROM THE BODYCRAFT EXERCISE GUIDE PDF + RECOVERY WALK SESSIONS
+// ALL 52 EXERCISES FROM THE BODYCRAFT EXERCISE GUIDE PDF + WALK + FULL REST + CARDIO & KEGEL
 var LIB = {
-  'Tue — Chest & Core (17)': [
+  'Tue — Chest & Triceps (17)': [
     // 13 Chest Exercises (PDF Pages 6–18)
     {id:'bc01', n:'Bench Press', m:'Chest', s:'2–3 × 6–12', p:'chest_press',
       pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
@@ -1355,41 +1391,26 @@ var LIB = {
       pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
       v:'Perform with both arms simultaneously or one arm at a time.',
       c:'Set seat back vertical and Functional Training Arms to a low position (holes 4, 5, or 6). Bring handles up and together to chest height, then lower slowly.'},
-    // 4 Core Exercises (PDF Pages 49–52)
-    {id:'bc38', n:'Ab Crunch', m:'Core', s:'2–3 × 12–20', p:'ab_crunch',
-      pm:'Abdominals (stomach)',
-      v:'Vary tempo with a 2-second pause at full abdominal contraction.',
-      c:'Adjust seat lowest and seat back upright. Drape overhead ab strap over shoulders, hold in place, and crunch forward and downward using your abs.'},
-    {id:'bc39', n:'Reverse Crunch (Seated Knee Raise)', m:'Core', s:'2–3 × 12–20', p:'rev_crunch',
-      pm:'Abdominals (stomach)',
-      v:'Perform with bent knees for control or straighter legs for greater lower-ab leverage.',
-      c:'Sit on the seat and grasp the handles or sides of the seat. Extend legs horizontally, then draw knees smoothly toward your chest. Return slowly.'},
-    {id:'bc40', n:'Oblique Twist', m:'Core', s:'2–3 × 12–20', p:'oblique',
-      pm:'Obliques (waist), Abdominals (stomach)',
-      v:'Adjust Functional Training Arm height to change rotational angle across the waist.',
-      c:'Set one Functional Training Arm to its highest position, stand sideways, pull handle to your stomach and hold it stationary while rotating upper torso with locked hips.'},
-    {id:'bc41', n:'Side Bends', m:'Core', s:'2–3 × 12–20', p:'side_bend',
-      pm:'Obliques (waist), Abdominals (stomach)',
-      v:'Perform slow, controlled lateral flexions on both left and right sides.',
-      c:'Set one Functional Training Arm to its lowest position, stand beside it holding handle at your side, lock hips, and bend upper torso to the opposite side.'}
+    // 4 Triceps Exercises (PDF Pages 44–47)
+    {id:'bc36', n:'Triceps Pushdown', m:'Triceps', s:'2–3 × 8–12', p:'tri_push',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use an underhand grip or perform one arm at a time with a single handle.',
+      c:'Attach supplied chain and straight bar to high pulley. Stand facing machine, lock elbows at your sides, and push bar downward through full range of motion.'},
+    {id:'bc37', n:'Triceps Extension', m:'Triceps', s:'2–3 × 8–12', p:'tri_ext',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use an underhand grip or single handle one arm at a time.',
+      c:'Attach straight bar to mid pulley, sit upright with overhand grip, lock upper arms horizontal, and extend forearms forward at the elbow.'},
+    {id:'bc42', n:'Triceps Extension From High Pulley', m:'Triceps', s:'2–3 × 8–12', p:'tri_high',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use an underhand grip or perform one arm at a time using a single handle.',
+      c:'Attach straight bar to high pulley, sit leaning slightly forward, hold upper arms locked horizontally, and extend lower arms forward at the elbow.'},
+    {id:'bc43', n:'Triceps Kickback', m:'Triceps', s:'2–3 × 10–15', p:'tri_kick',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use a neutral, underhand, or overhand grip on the single handle.',
+      c:'Set one Functional Training Arm low with single handle, bend at waist near horizontal, lock upper arm at your side, and extend forearm backward.'}
   ],
 
-  'Wed — Rest + Walk (Recovery)': [
-    {id:'rw1', n:'Brisk Outdoor / Treadmill Walk', m:'Walk & Recovery', s:'40–50 min', p:'walk',
-      pm:'Cardiovascular System, Calves, Glutes, Core',
-      v:'Flat outdoor brisk walk or 4–6% gentle treadmill incline at conversational pace.',
-      c:'Active recovery day after Tuesday Chest & Core: aim for 8,000–10,000 steps to boost blood flow and clear muscle soreness.'},
-    {id:'rw2', n:'Post-Lunch 15-Min Walk', m:'Walk & Recovery', s:'15–20 min', p:'walk',
-      pm:'Metabolic Recovery, Lower Body Circulation',
-      v:'Easy-paced walk right after lunch to aid digestion and blood glucose control.',
-      c:'Keep relaxed shoulders, natural arm swing, and steady nasal breathing.'},
-    {id:'rw3', n:'Chest & Thoracic Mobility Stretch', m:'Walk & Recovery', s:'10–15 min', p:'pec_fly',
-      pm:'Pectorals, Anterior Deltoids, Thoracic Spine',
-      v:'Doorway pec stretch, thoracic extensions, and deep diaphragmatic breathing.',
-      c:'Hold gentle stretches for 30 seconds per side without bouncing to restore upper-body posture.'}
-  ],
-
-  'Thu — Back & Biceps (11)': [
+  'Wed — Back & Biceps (11)': [
     // 7 Back Exercises (PDF Pages 32–38)
     {id:'bc25', n:'Lat Pull Down', m:'Back', s:'2–3 × 6–12', p:'lat_pull',
       pm:'Latissimus Dorsi (mid back), Rhomboideus (upper back), Trapezius (upper back), Biceps (front of arm)',
@@ -1438,18 +1459,55 @@ var LIB = {
       c:'Sit facing the back of the machine using the straight bar attached to the mid pulley, lean back slightly, and curl bar toward your face.'}
   ],
 
-  'Fri — Rest + Walk (Recovery)': [
-    {id:'rw4', n:'Evening Outdoor Recovery Walk', m:'Walk & Recovery', s:'40–50 min', p:'walk',
-      pm:'Cardiovascular Endurance, Legs, Lower Back Decompression',
-      v:'Steady outdoor neighborhood/park walk aiming for 8,000–10,000 total daily steps.',
-      c:'Active recovery day after Back & Biceps: keep an easy, rhythmic stride and stay hydrated.'},
-    {id:'rw5', n:'Lat, Bicep & Forearm Mobility', m:'Walk & Recovery', s:'10–15 min', p:'lat_pull',
-      pm:'Latissimus Dorsi, Biceps, Forearm Flexors',
-      v:'Overhead lat stretch, wall bicep stretch, and gentle wrist flexor stretches.',
-      c:'Hold each stretch 25–30 seconds with slow exhales before Saturday’s Shoulders & Triceps session.'}
+  'Thu — Rest + Walk (Recovery)': [
+    {id:'rw1', n:'Brisk Outdoor / Treadmill Walk', m:'Walk & Recovery', s:'45–60 min', p:'walk',
+      pm:'Cardiovascular System, Calves, Glutes, Core',
+      v:'Flat outdoor brisk walk or 4–6% gentle treadmill incline at conversational pace.',
+      c:'Active recovery day after Tue Chest/Tri & Wed Back/Bi: hit 8,000–10,000 steps to boost circulation and speed upper-body recovery.'},
+    {id:'rw2', n:'Post-Lunch 15-Min Walk', m:'Walk & Recovery', s:'15–20 min', p:'walk',
+      pm:'Metabolic Recovery, Lower Body Circulation',
+      v:'Easy-paced walk right after lunch to aid digestion and blood glucose control.',
+      c:'Keep relaxed shoulders, natural arm swing, and steady nasal breathing.'},
+    {id:'rw3', n:'Upper Body & Thoracic Mobility', m:'Walk & Recovery', s:'10–15 min', p:'pec_fly',
+      pm:'Pectorals, Lats, Thoracic Spine',
+      v:'Doorway pec stretch, overhead lat stretch, and gentle thoracic rotations.',
+      c:'Hold gentle stretches for 30 seconds per side without bouncing.'}
   ],
 
-  'Sat — Shoulders & Triceps (15)': [
+  'Fri — Legs & Shoulders (22)': [
+    // 8 Leg Exercises (PDF Pages 54–61)
+    {id:'bc44', n:'Leg Extension', m:'Legs', s:'2–3 × 10–15', p:'leg_ext',
+      pm:'Quadriceps (front of upper leg)',
+      v:'Perform bilaterally or one leg at a time to correct strength imbalances.',
+      c:'Align knees with the pivot point on the leg extension lever arm, hook ankles behind lower roller pads, and extend legs smoothly to horizontal.'},
+    {id:'bc45', n:'Standing Leg Curl', m:'Legs', s:'2–3 × 10–15', p:'st_curl',
+      pm:'Hamstrings (back of upper legs), Gastrocnemius (rear of calf)',
+      v:'Point your toe to isolate hamstrings, or flex your ankle to involve the calf muscle.',
+      c:'Stand facing machine with connected roller pads above knee and ankle behind lower roller. Bend one knee backward and upward as far as possible.'},
+    {id:'bc46', n:'Seated Leg Curl', m:'Legs', s:'2–3 × 10–15', p:'seat_curl',
+      pm:'Hamstrings (back of upper legs), Gastrocnemius (rear of calf)',
+      v:'Point toes for pure hamstring isolation or dorsiflex ankles to recruit calves.',
+      c:'Sit with ankles atop lower roller pad and middle roller pads snug against shins. Bend knees to push roller pads down and back toward the machine.'},
+    {id:'bc47', n:'Leg Press', m:'Legs', s:'2–3 × 8–12', p:'leg_press',
+      pm:'Entire leg: Quadriceps, Hamstrings, Gluteals, Gastrocnemius, Soleus',
+      v:'Adjust foot placement height on foot plates to emphasize quads or glutes/hamstrings.',
+      c:'Set seat back comfortably close without forcing knees outward. Place feet squarely on foot plates and press outward without locking knees.'},
+    {id:'bc48', n:'Calf Raise', m:'Legs', s:'2–3 × 12–20', p:'calf_raise',
+      pm:'Gastrocnemius (rear of calf), Soleus (lower part of calf)',
+      v:'Angle toes outward to emphasize inner calves, or inward to emphasize outer calves.',
+      c:'With legs nearly extended (knees soft, not locked) and balls of feet aligned with foot-plate pivot, push outward by flexing at the ankles.'},
+    {id:'bc49', n:'Hip Adduction', m:'Legs', s:'2–3 × 12–15', p:'hip_add',
+      pm:'Adductors (inside of upper thigh)',
+      v:'Use the Functional Training Arm at lowest setting for a smoother 0.5:1 weight ratio.',
+      c:'Stand sideways next to machine with ankle strap on your back leg. Hold frame for support and pull leg smoothly toward and across your support leg.'},
+    {id:'bc50', n:'Hip Abduction', m:'Legs', s:'2–3 × 12–15', p:'hip_abd',
+      pm:'Abductors (outside of upper thigh)',
+      v:'Use the low Functional Training Arm for 0.5:1 resistance control.',
+      c:'Stand sideways next to machine with ankle strap on your front leg. Hold frame for support and sweep leg outward away from your body.'},
+    {id:'bc51', n:'Glute Kick', m:'Legs', s:'2–3 × 12–15', p:'glute_kick',
+      pm:'Gluteus Maximus (butt), Hamstrings (back of upper legs)',
+      v:'Keep pelvis tilted slightly forward and pause 1 second at peak glute contraction.',
+      c:'Stand facing machine with ankle strap on one leg, hold seat back or press arm for support, and extend hip backward smoothly.'},
     // 11 Shoulder Exercises (PDF Pages 20–30)
     {id:'bc14', n:'Shoulder Press', m:'Shoulders', s:'2–3 × 6–12', p:'sh_press',
       pm:'Deltoids (shoulder), Triceps (back of arm)',
@@ -1495,59 +1553,6 @@ var LIB = {
       pm:'Deltoids (shoulder), Rotator Cuff',
       v:'Use a rolled towel between elbow and ribs to isolate subscapularis rotation.',
       c:'Stand beside machine with Functional Training Arm at elbow height. Grasp handle with inside arm in neutral grip and rotate forearm inward across midsection.'},
-    // 4 Triceps Exercises (PDF Pages 44–47)
-    {id:'bc36', n:'Triceps Pushdown', m:'Triceps', s:'2–3 × 8–12', p:'tri_push',
-      pm:'Triceps (back of arm), Brachioradialis (forearms)',
-      v:'Use an underhand grip or perform one arm at a time with a single handle.',
-      c:'Attach supplied chain and straight bar to high pulley. Stand facing machine, lock elbows at your sides, and push bar downward through full range of motion.'},
-    {id:'bc37', n:'Triceps Extension', m:'Triceps', s:'2–3 × 8–12', p:'tri_ext',
-      pm:'Triceps (back of arm), Brachioradialis (forearms)',
-      v:'Use an underhand grip or single handle one arm at a time.',
-      c:'Attach straight bar to mid pulley, sit upright with overhand grip, lock upper arms horizontal, and extend forearms forward at the elbow.'},
-    {id:'bc42', n:'Triceps Extension From High Pulley', m:'Triceps', s:'2–3 × 8–12', p:'tri_high',
-      pm:'Triceps (back of arm), Brachioradialis (forearms)',
-      v:'Use an underhand grip or perform one arm at a time using a single handle.',
-      c:'Attach straight bar to high pulley, sit leaning slightly forward, hold upper arms locked horizontally, and extend lower arms forward at the elbow.'},
-    {id:'bc43', n:'Triceps Kickback', m:'Triceps', s:'2–3 × 10–15', p:'tri_kick',
-      pm:'Triceps (back of arm), Brachioradialis (forearms)',
-      v:'Use a neutral, underhand, or overhand grip on the single handle.',
-      c:'Set one Functional Training Arm low with single handle, bend at waist near horizontal, lock upper arm at your side, and extend forearm backward.'}
-  ],
-
-  'Sun — Legs & Functional (11)': [
-    // 8 Leg Exercises (PDF Pages 54–61)
-    {id:'bc44', n:'Leg Extension', m:'Legs', s:'2–3 × 10–15', p:'leg_ext',
-      pm:'Quadriceps (front of upper leg)',
-      v:'Perform bilaterally or one leg at a time to correct strength imbalances.',
-      c:'Align knees with the pivot point on the leg extension lever arm, hook ankles behind lower roller pads, and extend legs smoothly to horizontal.'},
-    {id:'bc45', n:'Standing Leg Curl', m:'Legs', s:'2–3 × 10–15', p:'st_curl',
-      pm:'Hamstrings (back of upper legs), Gastrocnemius (rear of calf)',
-      v:'Point your toe to isolate hamstrings, or flex your ankle to involve the calf muscle.',
-      c:'Stand facing machine with connected roller pads above knee and ankle behind lower roller. Bend one knee backward and upward as far as possible.'},
-    {id:'bc46', n:'Seated Leg Curl', m:'Legs', s:'2–3 × 10–15', p:'seat_curl',
-      pm:'Hamstrings (back of upper legs), Gastrocnemius (rear of calf)',
-      v:'Point toes for pure hamstring isolation or dorsiflex ankles to recruit calves.',
-      c:'Sit with ankles atop lower roller pad and middle roller pads snug against shins. Bend knees to push roller pads down and back toward the machine.'},
-    {id:'bc47', n:'Leg Press', m:'Legs', s:'2–3 × 8–12', p:'leg_press',
-      pm:'Entire leg: Quadriceps, Hamstrings, Gluteals, Gastrocnemius, Soleus',
-      v:'Adjust foot placement height on foot plates to emphasize quads or glutes/hamstrings.',
-      c:'Set seat back comfortably close without forcing knees outward. Place feet squarely on foot plates and press outward without locking knees.'},
-    {id:'bc48', n:'Calf Raise', m:'Legs', s:'2–3 × 12–20', p:'calf_raise',
-      pm:'Gastrocnemius (rear of calf), Soleus (lower part of calf)',
-      v:'Angle toes outward to emphasize inner calves, or inward to emphasize outer calves.',
-      c:'With legs nearly extended (knees soft, not locked) and balls of feet aligned with foot-plate pivot, push outward by flexing at the ankles.'},
-    {id:'bc49', n:'Hip Adduction', m:'Legs', s:'2–3 × 12–15', p:'hip_add',
-      pm:'Adductors (inside of upper thigh)',
-      v:'Use the Functional Training Arm at lowest setting for a smoother 0.5:1 weight ratio.',
-      c:'Stand sideways next to machine with ankle strap on your back leg. Hold frame for support and pull leg smoothly toward and across your support leg.'},
-    {id:'bc50', n:'Hip Abduction', m:'Legs', s:'2–3 × 12–15', p:'hip_abd',
-      pm:'Abductors (outside of upper thigh)',
-      v:'Use the low Functional Training Arm for 0.5:1 resistance control.',
-      c:'Stand sideways next to machine with ankle strap on your front leg. Hold frame for support and sweep leg outward away from your body.'},
-    {id:'bc51', n:'Glute Kick', m:'Legs', s:'2–3 × 12–15', p:'glute_kick',
-      pm:'Gluteus Maximus (butt), Hamstrings (back of upper legs)',
-      v:'Keep pelvis tilted slightly forward and pause 1 second at peak glute contraction.',
-      c:'Stand facing machine with ankle strap on one leg, hold seat back or press arm for support, and extend hip backward smoothly.'},
     // 3 Sports Specific / Functional Exercises (PDF Pages 63–65)
     {id:'bc52', n:'Golf Swing', m:'Functional', s:'2–3 × 10–15', p:'golf',
       pm:'Core Rotators, Obliques, Shoulders, Lats, Hips',
@@ -1563,27 +1568,108 @@ var LIB = {
       c:'Attach single handle to mid pulley, stand in front of machine, and drive through a controlled throwing motion while maintaining balance.'}
   ],
 
-  'Mon — Full Rest + Walk & Prep': [
-    {id:'rw6', n:'Easy Recovery Walk (8k–10k Steps)', m:'Walk & Recovery', s:'45–60 min', p:'walk',
-      pm:'Active Recovery, Cardiovascular Health, Joint Mobility',
-      v:'Split into two 25-minute easy walks (morning + evening) on your Veg nutrition day.',
-      c:'Full rest from lifting after Sunday Legs & Functional: keep steps high, hydrate (12 glasses), and prep meals for Tuesday Chest & Core.'},
-    {id:'rw7', n:'Lower Body & Hip Mobility Flow', m:'Walk & Recovery', s:'15 min', p:'leg_ext',
-      pm:'Quadriceps, Hamstrings, Hip Flexors, Calves',
-      v:'Gentle quad stretch, seated hamstring stretch, hip-flexor lunge hold, and calf stretch.',
-      c:'Restore full lower-body range of motion after Sunday’s leg training.'}
+  'Sat — Arms & Abs (12)': [
+    // 4 Biceps Exercises (PDF Pages 40–43)
+    {id:'bc32_sat', n:'Cable Arm Curl', m:'Biceps', s:'2–3 × 8–12', p:'cable_curl',
+      pm:'Biceps (front of arm), Brachioradialis (forearms)',
+      v:'Overhand grip, neutral hammer grip, wrist twist, varied arm width, or one arm at a time.',
+      c:'Set seat back upright and Functional Training Arms to lowest position. Sit upright with underhand grip, keep upper arms pinned, and curl handles upward.'},
+    {id:'bc33_sat', n:'Standing Bar Curl', m:'Biceps', s:'2–3 × 6–12', p:'bar_curl',
+      pm:'Biceps (front of arm), Brachioradialis (forearms)',
+      v:'Use an overhand reverse grip for forearm and brachialis emphasis; choose 1:1 low pulley or 0.5:1 functional arm.',
+      c:'Attach supplied chain and straight bar to low pulley. Stand tall with elbows locked at your sides and curl the bar upward using your biceps. Lower slowly.'},
+    {id:'bc34_sat', n:'Overhead Biceps Curl', m:'Biceps', s:'2–3 × 10–15', p:'ov_curl',
+      pm:'Biceps (front of arm), Brachioradialis (forearms)',
+      v:'Hold peak contraction behind head for 1 full second on each rep.',
+      c:'Attach straight bar to high pulley, sit facing machine with knees locked under hold-down pads, keep upper arms stationary, and curl bar behind your head.'},
+    {id:'bc35_sat', n:'Arm Curl From Mid Pulley', m:'Biceps', s:'2–3 × 10–15', p:'mid_curl',
+      pm:'Biceps (front of arm), Brachioradialis (forearms)',
+      v:'Keep elbows elevated at shoulder level for intense bicep peak isolation.',
+      c:'Sit facing the back of the machine using the straight bar attached to the mid pulley, lean back slightly, and curl bar toward your face.'},
+    // 4 Triceps Exercises (PDF Pages 44–47)
+    {id:'bc36_sat', n:'Triceps Pushdown', m:'Triceps', s:'2–3 × 8–12', p:'tri_push',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use an underhand grip or perform one arm at a time with a single handle.',
+      c:'Attach supplied chain and straight bar to high pulley. Stand facing machine, lock elbows at your sides, and push bar downward through full range of motion.'},
+    {id:'bc37_sat', n:'Triceps Extension', m:'Triceps', s:'2–3 × 8–12', p:'tri_ext',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use an underhand grip or single handle one arm at a time.',
+      c:'Attach straight bar to mid pulley, sit upright with overhand grip, lock upper arms horizontal, and extend forearms forward at the elbow.'},
+    {id:'bc42_sat', n:'Triceps Extension From High Pulley', m:'Triceps', s:'2–3 × 8–12', p:'tri_high',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use an underhand grip or perform one arm at a time using a single handle.',
+      c:'Attach straight bar to high pulley, sit leaning slightly forward, hold upper arms locked horizontally, and extend lower arms forward at the elbow.'},
+    {id:'bc43_sat', n:'Triceps Kickback', m:'Triceps', s:'2–3 × 10–15', p:'tri_kick',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use a neutral, underhand, or overhand grip on the single handle.',
+      c:'Set one Functional Training Arm low with single handle, bend at waist near horizontal, lock upper arm at your side, and extend forearm backward.'},
+    // 4 Core / Abs Exercises (PDF Pages 49–52)
+    {id:'bc38', n:'Ab Crunch', m:'Core / Abs', s:'2–3 × 12–20', p:'ab_crunch',
+      pm:'Abdominals (stomach)',
+      v:'Vary tempo with a 2-second pause at full abdominal contraction.',
+      c:'Adjust seat lowest and seat back upright. Drape overhead ab strap over shoulders, hold in place, and crunch forward and downward using your abs.'},
+    {id:'bc39', n:'Reverse Crunch (Seated Knee Raise)', m:'Core / Abs', s:'2–3 × 12–20', p:'rev_crunch',
+      pm:'Abdominals (stomach)',
+      v:'Perform with bent knees for control or straighter legs for greater lower-ab leverage.',
+      c:'Sit on the seat and grasp the handles or sides of the seat. Extend legs horizontally, then draw knees smoothly toward your chest. Return slowly.'},
+    {id:'bc40', n:'Oblique Twist', m:'Core / Abs', s:'2–3 × 12–20', p:'oblique',
+      pm:'Obliques (waist), Abdominals (stomach)',
+      v:'Adjust Functional Training Arm height to change rotational angle across the waist.',
+      c:'Set one Functional Training Arm to its highest position, stand sideways, pull handle to your stomach and hold it stationary while rotating upper torso with locked hips.'},
+    {id:'bc41', n:'Side Bends', m:'Core / Abs', s:'2–3 × 12–20', p:'side_bend',
+      pm:'Obliques (waist), Abdominals (stomach)',
+      v:'Perform slow, controlled lateral flexions on both left and right sides.',
+      c:'Set one Functional Training Arm to its lowest position, stand beside it holding handle at your side, lock hips, and bend upper torso to the opposite side.'}
+  ],
+
+  'Sun — Full Rest Day': [
+    {id:'sr1', n:'Complete Rest & Deep Recovery', m:'Full Rest', s:'All Day', p:'kegel',
+      pm:'Central Nervous System, Muscle Tissue Repair, Joints',
+      v:'Prioritize 8 hours of sleep, 12 glasses of water, and light leisure movement.',
+      c:'Full rest day after your Tue–Sat training block: log weekly weight & waist in Report and prep meals for Monday–Tuesday.'},
+    {id:'sr2', n:'Full-Body Gentle Mobility & Breathing', m:'Full Rest', s:'15 min', p:'walk',
+      pm:'Hips, Spine, Shoulders, Diaphragm',
+      v:'Light floor stretching and 5 minutes of slow nasal box breathing.',
+      c:'Keep intensity low and restorative; avoid heavy exertion today.'}
+  ],
+
+  'Mon — Cardio & Kegel': [
+    {id:'ck1', n:'Pelvic Floor Kegel Holds (Slow-Twitch)', m:'Kegel', s:'3 × 10–15 reps', p:'kegel',
+      pm:'Pelvic Floor Muscles (Pubococcygeus), Deep Core Transversus Abdominis',
+      v:'Perform lying down with knees bent, seated upright, or standing.',
+      c:'Exhale and gently lift & squeeze pelvic floor muscles inward/upward (as if stopping urine flow) for 5 seconds, then relax completely for 5 seconds. Keep glutes, thighs, and abs relaxed.'},
+    {id:'ck2', n:'Quick-Flick Kegel Pulses (Fast-Twitch)', m:'Kegel', s:'3 × 15 pulses', p:'kegel',
+      pm:'Pelvic Floor Fast-Twitch Fibers, Core Control',
+      v:'Follow slow 5-second holds with rapid 1-second contractions and full 2-second releases.',
+      c:'Contract pelvic floor quickly for 1 second, release completely for 2 seconds without holding your breath.'},
+    {id:'ck3', n:'Bridge + Kegel Coordination', m:'Kegel', s:'3 × 12 reps', p:'kegel',
+      pm:'Pelvic Floor, Gluteus Maximus, Deep Core',
+      v:'Hold a small pillow or towel gently between knees for adductor-pelvic synergy.',
+      c:'Lie on back with knees bent, exhale to engage pelvic floor first, lift hips into a glute bridge for 3 seconds, then lower and fully relax pelvic floor.'},
+    {id:'cd1', n:'Steady-State Brisk Walk / Jog', m:'Cardio', s:'35–45 min', p:'cardio',
+      pm:'Cardiovascular System, Calves, Hamstrings, Glutes',
+      v:'Outdoor brisk walk/run or treadmill incline walk (5–8% incline at 5.5–6.5 km/h).',
+      c:'Keep heart rate in Zone 2 conversational pace to burn fat and boost stamina on your Monday Veg day.'},
+    {id:'cd2', n:'Interval Walk-Run or Stationary Cycling', m:'Cardio', s:'25–30 min', p:'cardio',
+      pm:'Heart & Lungs, Quadriceps, Calves, Endurance',
+      v:'Alternate 2 minutes brisk pace with 1 minute faster jog/pedal for 8–10 rounds.',
+      c:'Warm up 5 minutes easy, complete intervals with upright posture, and cool down 5 minutes.'}
   ]
 };
 
 var DAYS = Object.keys(LIB);
-// Map JS Date.getDay() (0=Sun..6=Sat) to index in DAYS array
+// Map JS Date.getDay() (0=Sun..6=Sat) to index in DAYS array (Tue=0, Wed=1, Thu=2, Fri=3, Sat=4, Sun=5, Mon=6)
 var dm = {2: 0, 3: 1, 4: 2, 5: 3, 6: 4, 0: 5, 1: 6};
 
 function allBodycraftExercises() {
   var out = [];
+  var seen = {};
   DAYS.forEach(function(dayName) {
     LIB[dayName].forEach(function(item) {
-      if (item.id.indexOf('bc') === 0) out.push(item);
+      if (item.id.indexOf('bc') === 0 && !seen[item.n]) {
+        seen[item.n] = 1;
+        out.push(item);
+      }
     });
   });
   return out;
@@ -1695,7 +1781,8 @@ function guideAvoidTip(m) {
   if (k.indexOf('tricep') >= 0) return 'Flaring elbows outward instead of keeping upper arms locked.';
   if (k.indexOf('leg') >= 0) return 'Locking out knees at full extension or letting lower back lift off pad.';
   if (k.indexOf('shoulder') >= 0) return 'Locking elbows overhead or shrugging traps during lateral/front raises.';
-  if (k.indexOf('core') >= 0) return 'Twisting or bending hips instead of isolating abdominal flexion/rotation.';
+  if (k.indexOf('core') >= 0 || k.indexOf('abs') >= 0) return 'Twisting or bending hips instead of isolating abdominal flexion/rotation.';
+  if (k.indexOf('kegel') >= 0) return 'Holding your breath, bearing down, or clenching glutes and inner thighs.';
   if (k.indexOf('functional') >= 0) return 'Swinging out of control without core stability.';
   return 'Rushing reps with partial range of motion.';
 }
@@ -1842,7 +1929,7 @@ function setLift(exId, f, v) {
 function workout() {
   if (wday === null) wday = dm[dow()] !== undefined ? dm[dow()] : 0;
   var dayName = DAYS[wday];
-  var isWalkDay = (wday === 1 || wday === 3 || wday === 6);
+  var isWalkOrRecovery = (wday === 2 || wday === 5 || wday === 6);
   var dayList = LIB[dayName].concat((S.customEx || {})[dayName] || []);
   var baseList = wall ? allBodycraftExercises() : dayList;
   var selIds = getSel(dayName);
@@ -1859,7 +1946,7 @@ function workout() {
   });
 
   var s = '<div class="hero"><h1>🏋️ BODYCRAFT 52-Exercise Builder</h1>' +
-    '<div class="s">Starts Tue with Chest &amp; Core + alternating Rest &amp; Walk days. Tap <b>+ Select for Today</b> on any exercise you want to do.</div></div>';
+    '<div class="s">Tue Chest+Tri · Wed Back+Bi · Thu Rest+Walk · Fri Legs+Sh · Sat Arms+Abs · Sun Rest · Mon Cardio+Kegel. Tap <b>+ Select for Today</b>.</div></div>';
 
   // Day Selector & Date Bar
   s += '<div class="card"><div class="row" style="margin-top:0">' +
@@ -1882,7 +1969,8 @@ function workout() {
       var ex = findEx(id);
       var c = (S.lifts[date] || {})[id] || (S.lifts[date] || {})[ex.n] || {};
       var p = lastLift(id);
-      var unitWalk = ex.m === 'Walk & Recovery';
+      var unitWalk = ex.m === 'Walk & Recovery' || ex.m === 'Cardio';
+      var unitKegel = ex.m === 'Kegel' || ex.m === 'Full Rest';
       s += '<div class="active-ex">' +
         '<div class="active-ex-hd">' +
           '<div class="active-ex-left">' +
@@ -1898,10 +1986,10 @@ function workout() {
         '<div class="active-ex-inputs">' +
           '<span>' +
             '<input type="number" placeholder="Sets" value="' + esc(c.s ?? '') + '" onchange="setLift(\'' + esc(ex.id) + '\',\'s\',this.value)"> sets · ' +
-            '<input type="number" step="0.5" placeholder="' + (unitWalk ? 'km' : 'kg') + '" value="' + esc(c.w ?? '') + '" onchange="setLift(\'' + esc(ex.id) + '\',\'w\',this.value)"> ' + (unitWalk ? 'km ×' : 'kg ×') + ' ' +
+            '<input type="number" step="0.5" placeholder="' + (unitWalk ? 'km' : (unitKegel ? 'hold s' : 'kg')) + '" value="' + esc(c.w ?? '') + '" onchange="setLift(\'' + esc(ex.id) + '\',\'w\',this.value)"> ' + (unitWalk ? 'km ×' : (unitKegel ? 'sec ×' : 'kg ×')) + ' ' +
             '<input type="number" placeholder="' + (unitWalk ? 'mins' : 'reps') + '" value="' + esc(c.r ?? '') + '" onchange="setLift(\'' + esc(ex.id) + '\',\'r\',this.value)">' + (unitWalk ? ' min' : '') +
           '</span>' +
-          '<span class="mu">' + (p ? 'last: ' + (p.w || '–') + (unitWalk ? ' km × ' : ' kg × ') + (p.r || '–') + (unitWalk ? ' min' : '') : 'no history') + '</span>' +
+          '<span class="mu">' + (p ? 'last: ' + (p.w || '–') + (unitWalk ? ' km × ' : (unitKegel ? ' sec × ' : ' kg × ')) + (p.r || '–') + (unitWalk ? ' min' : '') : 'no history') + '</span>' +
         '</div>' +
       '</div>';
     });
@@ -1961,7 +2049,7 @@ function workout() {
 
   s += '</div>' + wkTable() +
     '<button class="b w" onclick="L().workout=true;save();toast(\'🔥 Session completed!\');tab=\'today\';show()">' +
-    (isWalkDay ? 'Mark Rest + Walk done ✓' : 'Mark workout done ✓') + '</button>';
+    (wday === 2 ? 'Mark Rest + Walk done ✓' : (wday === 5 ? 'Mark Full Rest day done ✓' : (wday === 6 ? 'Mark Cardio & Kegel done ✓' : 'Mark workout done ✓'))) + '</button>';
   return s;
 }
 
