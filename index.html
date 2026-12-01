@@ -32,7 +32,7 @@ body{
   font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   padding-top:env(safe-area-inset-top,0px);
 }
-.wrap{max-width:780px;margin:0 auto;padding:16px 14px 96px}
+.wrap{max-width:800px;margin:0 auto;padding:16px 14px 96px}
 h2{font-size:16px;margin:0 0 10px}
 .hero{
   background:linear-gradient(125deg,#5146e5 0%,#7564ef 48%,#0fae9d 100%);
@@ -90,10 +90,10 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}
 td,th{padding:7px 5px;text-align:left;border-bottom:1px solid var(--bd)}
 textarea{width:100%;height:105px;font-size:12.5px}
 svg text{fill:var(--mu);font-size:10px}.rg svg text{fill:currentColor}
-#md{position:fixed;inset:0;background:rgba(8,12,24,.78);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
-#md .bx{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:20px;text-align:center;max-width:420px;width:100%;animation:pop .25s ease}
+#md{position:fixed;inset:0;background:rgba(8,12,24,.8);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:60;padding:14px;overflow-y:auto}
+#md .bx{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;text-align:center;max-width:450px;width:100%;max-height:92vh;overflow-y:auto;animation:pop .25s ease}
 #md .big{font-size:60px;animation:sh .6s infinite alternate}
-@keyframes pop{from{transform:scale(.88);opacity:0}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
 @keyframes sh{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 #ts{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;display:none;z-index:55;box-shadow:var(--sh);white-space:nowrap}
 .fr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);cursor:pointer}
@@ -108,7 +108,7 @@ details{margin-top:10px}summary{padding:6px 0}
 .streak-fire{font-size:24px}
 .note-area{width:100%;min-height:78px;margin-top:6px}
 
-/* Realistic Gym-Lit Exercise Visual Cards */
+/* BODYCRAFT 52-Exercise Visual Cards */
 .pill-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:8px 0}
 .pill{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .pill.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
@@ -128,23 +128,24 @@ details{margin-top:10px}summary{padding:6px 0}
 .ex-visual svg{width:100%;height:100%;display:block}
 .ex-visual-overlay{
   position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(8,12,20,.05) 38%,rgba(8,12,20,.88) 100%);
+  background:linear-gradient(180deg,rgba(8,12,20,.06) 38%,rgba(8,12,20,.90) 100%);
   display:flex;flex-direction:column;justify-content:flex-end;padding:10px 11px;
   pointer-events:none;
 }
 .ex-visual-badges{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
 .gym-pill{
-  font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px;
+  font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;
   color:#fff;letter-spacing:.2px;text-transform:uppercase;
 }
-.gym-pill.p-back,.gym-pill.p-chest,.gym-pill.p-legs{background:linear-gradient(135deg,#6d28d9,#4f46e5)}
-.gym-pill.p-biceps,.gym-pill.p-triceps,.gym-pill.p-shoulders,.gym-pill.p-forearms,.gym-pill.p-abs,.gym-pill.p-cardio,.gym-pill.p-custom{background:linear-gradient(135deg,#0d9488,#0284c7)}
+.gym-pill.p-chest,.gym-pill.p-back,.gym-pill.p-legs{background:linear-gradient(135deg,#6d28d9,#4f46e5)}
+.gym-pill.p-biceps,.gym-pill.p-triceps,.gym-pill.p-shoulders,.gym-pill.p-core,.gym-pill.p-functional,.gym-pill.p-walk,.gym-pill.p-custom{background:linear-gradient(135deg,#0d9488,#0284c7)}
 .gym-sets-tag{
   font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px;
-  background:rgba(15,23,42,.78);color:#e2e8f0;border:1px solid rgba(255,255,255,.15);
+  background:rgba(15,23,42,.8);color:#e2e8f0;border:1px solid rgba(255,255,255,.16);
 }
-.ex-visual-title{color:#fff;font-size:14.5px;font-weight:700;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.ex-visual-title{color:#fff;font-size:14.5px;font-weight:700;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .ex-body{padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.ex-muscles{font-size:11px;font-weight:600;color:var(--ac);margin-bottom:4px}
 .ex-cue-sm{font-size:11.8px;color:var(--mu);line-height:1.38;margin-bottom:9px}
 .ex-btns{display:flex;gap:6px;align-items:center}
 .sel-btn{
@@ -173,7 +174,7 @@ details{margin-top:10px}summary{padding:6px 0}
 .rm-btn{border:1px solid var(--bd);background:var(--card);color:var(--mu);font-size:13px;cursor:pointer;padding:4px 7px;border-radius:8px}
 .rm-btn:hover{color:var(--tx);border-color:var(--ac)}
 
-/* Form Guide Modal Visual */
+/* Interactive Animated Form Guide Modal */
 .guide-visual{
   position:relative;width:100%;aspect-ratio:16/10;margin:0 auto 10px;border-radius:14px;
   overflow:hidden;border:1px solid var(--bd);background:#0d1422;
@@ -182,21 +183,22 @@ details{margin-top:10px}summary{padding:6px 0}
 .phase-badge{
   position:absolute;top:10px;left:10px;z-index:2;
   padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;
-  background:rgba(15,23,42,.86);color:#38bdf8;border:1px solid rgba(56,189,248,.4);
+  background:rgba(15,23,42,.88);color:#38bdf8;border:1px solid rgba(56,189,248,.45);
   backdrop-filter:blur(4px);letter-spacing:.2px;
 }
-.phase-badge.peak{color:#fb923c;border-color:rgba(251,146,60,.55);background:rgba(30,18,12,.88)}
-.phase-badge.ecc{color:#a78bfa;border-color:rgba(167,139,250,.45)}
-.anim-bar{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.phase-badge.peak{color:#fb923c;border-color:rgba(251,146,60,.6);background:rgba(30,18,12,.9)}
+.phase-badge.ecc{color:#a78bfa;border-color:rgba(167,139,250,.5)}
+.anim-bar{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:7px}
 .anim-btn{
   font:inherit;font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:9px;
   border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;
 }
 .anim-btn.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
-.cue-steps{text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:12.5px}
+.cue-steps{text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:12.2px}
 .cue-step{padding:5px 8px;border-radius:8px;margin:3px 0;border-left:3px solid transparent;transition:background .15s ease,border-color .15s ease}
 .cue-step.active{background:var(--glow);border-left-color:var(--ac);font-weight:600}
-.do-avoid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;margin-bottom:12px;font-size:11.8px}
+.pdf-meta{text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:9px 11px;margin-bottom:9px;font-size:12px;line-height:1.45}
+.do-avoid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;margin-bottom:12px;font-size:11.5px}
 .do-box{background:rgba(23,165,102,.10);border:1px solid rgba(23,165,102,.32);border-radius:10px;padding:8px}
 .avoid-box{background:rgba(224,89,42,.10);border:1px solid rgba(224,89,42,.32);border-radius:10px;padding:8px}
 
@@ -217,7 +219,7 @@ details{margin-top:10px}summary{padding:6px 0}
 
 <script>
 // Core State & Storage Setup (Starts Today: Tuesday, Dec 1, 2026 = Day 1 of 180)
-var K = 'fit_tracker_v3';
+var K = 'fit_tracker_bodycraft_v1';
 var DEFAULT_START = '2026-12-01';
 var DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 var WEEK_ORDER = [2, 3, 4, 5, 6, 0, 1]; // Tue -> Wed -> Thu -> Fri -> Sat -> Sun -> Mon
@@ -249,13 +251,15 @@ var tab = 'today';
 var date = ymd(new Date());
 var wday = null;
 var wfilt = 'All';
+var wsearch = '';
+var wall = false;
 var vd = null;
 var fsq = '';
 var fqv = 1;
 
 // Load saved state safely from localStorage
 try {
-  var raw = localStorage.getItem(K) || localStorage.getItem('fit_tracker_v2') || localStorage.getItem('fit_tracker_v1');
+  var raw = localStorage.getItem(K) || localStorage.getItem('fit_tracker_v3') || localStorage.getItem('fit_tracker_v2') || localStorage.getItem('fit_tracker_v1');
   if (raw) {
     var parsed = JSON.parse(raw);
     for (var k0 in parsed) S[k0] = parsed[k0];
@@ -352,18 +356,18 @@ var MENU = {
 };
 function isVeg(w) { return w === 1 || w === 2; }
 
-// Weekly Split Schedule: Tue–Sat Training + Sun & Mon Rest Days
+// Weekly Split Schedule starting Tuesday Dec 1, 2026: Chest on Tue + Alternating Rest + Walk days
 var WK = {
-  2: ['Back & Biceps', 'Lat pulldowns, rows, pull-ups, dumbbell & barbell curls'],
-  3: ['Chest & Triceps', 'Bench press, incline dumbbell press, flyes, cable pushdowns'],
-  4: ['Legs & Shoulders', 'Squats, Romanian deadlifts, leg press, lateral raises, overhead press'],
-  5: ['Arms & Abs', 'Barbell & hammer curls, overhead extension, hanging leg raises, planks'],
-  6: ['Cardio & Walk/Run', 'Treadmill incline walk, outdoor run, cycling, stairmaster, rowing'],
-  0: ['Rest Day 1 (Recovery)', 'Full muscle recovery, weekly weigh-in & Sunday meal prep'],
-  1: ['Rest Day 2 (Active Rest)', 'Active recovery (8–10k easy steps), hydration & Veg day nutrition']
+  2: ['Chest & Core (17 exercises)', '13 Chest presses/flyes + 4 Core exercises from BODYCRAFT Guide'],
+  3: ['Rest + Walk (Recovery)', 'Active recovery: 8,000–10,000 steps walk, hydration & light mobility'],
+  4: ['Back & Biceps (11 exercises)', '7 Back pulldowns/rows/pullovers + 4 Biceps curls from BODYCRAFT Guide'],
+  5: ['Rest + Walk (Recovery)', 'Active recovery: 30–45 min brisk walk, stretching & protein focus'],
+  6: ['Shoulders & Triceps (15 exercises)', '11 Shoulder presses/raises/rotators + 4 Triceps exercises from BODYCRAFT Guide'],
+  0: ['Legs & Functional (11 exercises)', '8 Leg/Glute exercises + 3 Sports Specific/Functional exercises'],
+  1: ['Full Rest + Walk & Prep', 'Full rest + easy walk, weekly weigh-in, bulk meal prep & Veg day']
 };
 
-// Daily Schedule & Alarms
+// Daily Schedule & Alarms tailored to Tue/Thu/Sat/Sun strength + Wed/Fri/Mon Rest + Walk
 var AL = [
   {id:'a1', t:'06:45', e:'⏰', n:'Wake up', m:'Drink a glass of water, quick stretch. Up and at it!'},
   {id:'a2', t:'06:55', e:'🍱', n:'Grab your packed box', m:'Breakfast, lunch, snack, water bottle, creatine.'},
@@ -376,13 +380,13 @@ var AL = [
   {id:'a9', t:'14:00', e:'🚶', n:'Walk 10 minutes', m:'Short walk after lunch and drink water.'},
   {id:'a10', t:'15:30', e:'💧', n:'Water check', m:'Aim for 9 glasses by evening.'},
   {id:'a11', t:'16:30', e:'🥤', n:'Evening protein', m:'Whey, boiled eggs, sprouts or curd.'},
-  {id:'a12', t:'18:30', e:'🏃', n:'Cardio & Walk/Run', m:'Saturday conditioning session: outdoor run or incline walk.', days:[6]},
-  {id:'a13', t:'19:00', e:'🏁', n:'Work done, head out', m:'Walk or take stairs where you can.'},
-  {id:'a14', t:'19:45', e:'🏋️', n:'Gym time', m:'Select your exercises and beat last week by 1 rep.', days:[2, 3, 4, 5]},
+  {id:'a12', t:'19:00', e:'🏁', n:'Work done, head out', m:'Walk or take stairs where you can.'},
+  {id:'a13', t:'19:45', e:'🏋️', n:'BODYCRAFT Training Time', m:'Select your exercises for today and log sets & reps.', days:[2, 4, 6, 0]},
+  {id:'a14', t:'19:45', e:'🚶', n:'Rest + Walk Recovery', m:'Active recovery day: hit 8,000–10,000 brisk walking steps & stretch.', days:[3, 5, 1]},
   {id:'a15', t:'21:15', e:'🍽️', n:'Dinner', m:'Protein plus roti or rice plus sabzi.'},
   {id:'a16', t:'22:00', e:'🍱', n:'Prep tomorrow’s box', m:'Pack breakfast, lunch and snack for the office.'},
   {id:'a17', t:'22:45', e:'😴', n:'Sleep time', m:'Phone down. 8 hours = muscle growth.'},
-  {id:'a18', t:'08:00', e:'⚖️', n:'Weekly weigh-in', m:'Weight and waist: add them in Report.', days:[0]}
+  {id:'a18', t:'08:00', e:'⚖️', n:'Weekly weigh-in & meal prep', m:'Log weight & waist in Report, then prep meals for the week.', days:[1]}
 ];
 
 // Alarm Audio, Modals & Notifications
@@ -506,7 +510,7 @@ function rg(v, t, c, ic, l) {
 }
 
 function setF(k, v) { L()[k] = v === '' ? '' : +v; save(); show(); }
-function tog(k) { var l = L(); l[k] = !l[k]; save(); if (k === 'workout' && l[k]) toast('🔥 Workout done, great job!'); show(); }
+function tog(k) { var l = L(); l[k] = !l[k]; save(); if (k === 'workout' && l[k]) toast('🔥 Session logged, great job!'); show(); }
 function tm(i) {
   var l = L(), k = 'm' + i, on = !l[k], s = on ? 1 : -1;
   l[k] = on;
@@ -555,7 +559,7 @@ function momentumCard() {
     '<div class="row" style="margin-top:0"><h2 style="margin:0">✨ Your momentum</h2>' +
     '<span class="chip" style="background:var(--glow);color:var(--ac);margin:0">DAY ' + days + '/180</span></div>' +
     '<div class="metric-grid">' +
-      '<div class="metric-tile"><span class="streak-fire">🔥</span><strong>' + streak + ' day' + (streak === 1 ? '' : 's') + '</strong><small>Workout streak</small></div>' +
+      '<div class="metric-tile"><span class="streak-fire">🔥</span><strong>' + streak + ' day' + (streak === 1 ? '' : 's') + '</strong><small>Activity streak</small></div>' +
       '<div class="metric-tile"><span class="streak-fire">🎯</span><strong>' + done + '/3</strong><small>Daily habits checked</small></div>' +
     '</div>' +
     '<div class="row"><span class="mu">Six-month journey</span><b>' + pctDay + '%</b></div>' +
@@ -580,7 +584,7 @@ function today() {
   var l = L(), n = new Date(), h = n.getHours(), w = dow(), day = journeyDay(date), nx = nextAl();
   var s = '<div class="hero">' +
     '<h1>' + (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', champ 👋</h1>' +
-    '<div class="s">Day ' + day + ' of 180 · ' + weekCnt() + '/5 workouts this week</div>' +
+    '<div class="s">Day ' + day + ' of 180 · ' + weekCnt() + '/4 lifting + 3 walk recovery days</div>' +
     '<span class="chip">' + (isVeg(w) ? '🥬 Veg day' : '🍗 Non-veg day') + '</span>' +
     '<span class="chip">' + (S.master ? '🔔 Alarms on' : '🔕 Alarms off') + '</span>' +
     '<div class="jb"><i style="width:' + (day / 1.8) + '%"></i></div>' +
@@ -612,7 +616,7 @@ function today() {
   s += '<div class="card"><h2>Checklist</h2>' +
     ck('pack', '🍱 Packed tomorrow’s box') +
     ck('creatine', '💊 Creatine 3–5 g taken') +
-    ck('workout', '🏋️ Workout / cardio done') +
+    ck('workout', '🏋️ Workout / Rest + Walk done') +
     '<div class="mu">Log food in the Food tab. Calories and protein add up automatically.</div>' +
   '</div>';
 
@@ -623,7 +627,7 @@ function today() {
 // SCHEDULE TAB
 function sched() {
   var n = new Date(), nm = n.getHours() * 60 + n.getMinutes(), w = n.getDay();
-  var s = '<div class="hero"><h1>⏰ Daily schedule</h1><div class="s">Wake 6:45 · leave 7:40 · gym 7:45 pm (Tue–Fri) · cardio Sat · rest Sun &amp; Mon</div></div><div class="card">';
+  var s = '<div class="hero"><h1>⏰ Daily schedule</h1><div class="s">Tue Chest &amp; Core · Wed Rest+Walk · Thu Back &amp; Biceps · Fri Rest+Walk · Sat Shoulders &amp; Triceps · Sun Legs &amp; Functional · Mon Rest+Walk</div></div><div class="card">';
   AL.slice().sort(function(a, b) { return mins(a.t) - mins(b.t); }).forEach(function(a) {
     var isPast = mins(a.t) < nm && (!a.days || a.days.indexOf(w) >= 0);
     s += '<div class="tl' + (isPast ? ' pst' : '') + '">' +
@@ -640,7 +644,7 @@ function sched() {
 
 function wkTable() {
   var t = dow(ymd(new Date()));
-  var s = '<div class="card"><h2>📅 Weekly split (Tue → Mon)</h2><table><tr><th>Day</th><th>Focus</th><th>Diet</th></tr>';
+  var s = '<div class="card"><h2>📅 Weekly split (Starting Tue, Dec 1, 2026)</h2><table><tr><th>Day</th><th>Focus</th><th>Diet</th></tr>';
   WEEK_ORDER.forEach(function(d) {
     s += '<tr' + (d === t ? ' style="background:var(--bar)"' : '') + '>' +
       '<td><b>' + DN[d] + '</b></td>' +
@@ -653,13 +657,14 @@ function wkTable() {
 
 function tp() {
   var w = dow();
-  var timeHint = w === 6 ? 'Cardio & Walk/Run (6:30 pm)' : (dm[w] !== undefined ? 'Gym 7:45 pm' : WK[w][1]);
+  var isRestWalk = (w === 3 || w === 5 || w === 1);
+  var timeHint = isRestWalk ? 'Rest + Walk (8k–10k steps)' : 'BODYCRAFT Training (7:45 pm)';
   return '<div class="card"><h2>📌 Today’s plan</h2>' +
-    '<div class="row"><b>🏋️ ' + WK[w][0] + '</b><span class="mu">' + timeHint + '</span></div>' +
+    '<div class="row"><b>' + (isRestWalk ? '🚶 ' : '🏋️ ') + WK[w][0] + '</b><span class="mu">' + timeHint + '</span></div>' +
     '<div class="row"><b>' + (isVeg(w) ? '🥬 Veg day' : '🍗 Non-veg day') + '</b></div>' +
     '<div class="mu" style="font-size:13px">🍳 ' + MENU[w][0] + '<br>🍛 ' + MENU[w][2] + '<br>🍽️ ' + MENU[w][4] + '</div>' +
     '<div class="row">' +
-      '<button class="b" onclick="tab=\'workout\';show()">Choose today’s exercises</button>' +
+      '<button class="b" onclick="tab=\'workout\';show()">' + (isRestWalk ? 'Open Walk & Recovery' : 'Select today’s exercises') + '</button>' +
       '<button class="b g" onclick="tab=\'diet\';show()">Open food log</button>' +
     '</div></div>';
 }
@@ -813,22 +818,16 @@ function diet() {
   return s;
 }
 
-// PHOTOREALISTIC-STYLE GYM-LIT ILLUSTRATED EXERCISE RENDERER (16:10 Widescreen Gym Scenes)
+// BODYCRAFT ANIMATED BIOMECHANICS SVG ENGINE (All 52 Exercises + Recovery Walks)
 var SVG_UID = 0;
 function gymScene(pose, phase) {
   var p = (typeof phase === 'number' && !isNaN(phase)) ? Math.max(0, Math.min(1, phase)) : 0.72;
   var lerp = function(a, b) { return +(a + (b - a) * p).toFixed(1); };
   var uid = ++SVG_UID;
-  var bgId = 'gb_' + uid;
-  var spotId = 'sp_' + uid;
-  var skinId = 'sk_' + uid;
-  var tankId = 'tk_' + uid;
-  var plateId = 'pl_' + uid;
-  var muscleId = 'ms_' + uid;
+  var bgId = 'gb_' + uid, spotId = 'sp_' + uid, skinId = 'sk_' + uid, tankId = 'tk_' + uid, plateId = 'pl_' + uid, muscleId = 'ms_' + uid;
   var pulseOp = (0.28 + 0.58 * p).toFixed(2);
   var pulseScale = (0.85 + 0.32 * p).toFixed(2);
 
-  // Shared photorealistic gym environment: overhead studio lighting, dumbbell racks, power cage, floor reflection
   var defs =
     '<defs>' +
       '<linearGradient id="' + bgId + '" x1="0" y1="0" x2="1" y2="1">' +
@@ -855,443 +854,422 @@ function gymScene(pose, phase) {
         '<path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8" opacity="0.85"/>' +
       '</marker>' +
     '</defs>' +
-    // Gym interior background
     '<rect width="240" height="150" fill="url(#' + bgId + ')"/>' +
     '<rect width="240" height="150" fill="url(#' + spotId + ')"/>' +
-    // Overhead gym ceiling lights
-    '<rect x="36" y="4" width="44" height="3" rx="1.5" fill="#bae6fd" opacity="0.55"/>' +
-    '<rect x="160" y="4" width="44" height="3" rx="1.5" fill="#bae6fd" opacity="0.55"/>' +
-    // Background gym mirrors & blurred dumbbell rack
-    '<rect x="14" y="18" width="62" height="84" rx="3" fill="#0f172a" stroke="#334155" stroke-width="1" opacity="0.55"/>' +
-    '<rect x="164" y="18" width="62" height="84" rx="3" fill="#0f172a" stroke="#334155" stroke-width="1" opacity="0.55"/>' +
-    '<line x1="12" y1="88" x2="78" y2="88" stroke="#475569" stroke-width="2.5" opacity="0.6"/>' +
-    '<circle cx="22" cy="85" r="4" fill="#334155"/><circle cx="34" cy="85" r="4.5" fill="#334155"/><circle cx="48" cy="85" r="5" fill="#334155"/><circle cx="63" cy="85" r="5.5" fill="#334155"/>' +
-    // Gym rubber floor
+    '<rect x="36" y="4" width="44" height="3" rx="1.5" fill="#bae6fd" opacity="0.5"/>' +
+    '<rect x="160" y="4" width="44" height="3" rx="1.5" fill="#bae6fd" opacity="0.5"/>' +
+    // BODYCRAFT Multi-Gym Frame Tower Silhouette
+    '<rect x="44" y="12" width="12" height="102" rx="2" fill="#1e293b" stroke="#334155" stroke-width="1"/>' +
+    '<rect x="46" y="34" width="8" height="44" fill="#334155"/>' +
     '<rect x="0" y="114" width="240" height="36" fill="#090e17"/>' +
     '<line x1="0" y1="114" x2="240" y2="114" stroke="#334155" stroke-width="1"/>';
 
-  var sk = 'url(#' + skinId + ')';
-  var tk = 'url(#' + tankId + ')';
-  var pl = 'url(#' + plateId + ')';
-  var ms = 'url(#' + muscleId + ')';
-  var arr = 'url(#arr_' + uid + ')';
+  var sk = 'url(#' + skinId + ')', tk = 'url(#' + tankId + ')', pl = 'url(#' + plateId + ')', ms = 'url(#' + muscleId + ')', arr = 'url(#arr_' + uid + ')';
   var body = '';
 
   switch (pose) {
-    case 'pulldown': {
-      var barY = lerp(22, 48);
-      var handX = lerp(84, 78);
-      var elbX = lerp(94, 88);
-      var elbY = lerp(38, 66);
+    // CHEST PRESSES (Bench Press, Cable Bench, Converging Bench, Self-Stabilizing Press)
+    case 'chest_press':
+    case 'cable_press':
+    case 'conv_press':
+    case 'self_press': {
+      var hX = lerp(104, 152);
+      var elbX = lerp(84, 128);
+      var elbY = lerp(64, 56);
+      var seatX = pose === 'self_press' ? 98 : 84;
       body =
-        '<rect x="74" y="10" width="5" height="106" fill="#475569"/>' +
-        '<rect x="161" y="10" width="5" height="106" fill="#475569"/>' +
-        '<rect x="70" y="10" width="100" height="5" rx="2" fill="#64748b"/>' +
-        '<line x1="120" y1="15" x2="120" y2="' + barY + '" stroke="#94a3b8" stroke-width="2"/>' +
-        // Trajectory guide
-        '<line x1="66" y1="24" x2="66" y2="48" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<ellipse cx="120" cy="68" rx="' + (24 * pulseScale).toFixed(1) + '" ry="' + (16 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<polyline points="' + handX + ',' + (barY + 5) + ' ' + elbX + ',' + elbY + ' 102,58" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="' + (240 - handX) + ',' + (barY + 5) + ' ' + (240 - elbX) + ',' + elbY + ' 138,58" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<path d="M' + (handX - 6) + ' ' + (barY + 6) + ' L94 ' + barY + ' L146 ' + barY + ' L' + (246 - handX) + ' ' + (barY + 6) + '" stroke="#cbd5e1" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
-        '<path d="M101 52 L139 52 L133 88 L107 88 Z" fill="' + tk + '"/>' +
-        '<circle cx="120" cy="40" r="9" fill="' + sk + '"/>' +
-        '<path d="M112 37 Q120 29 128 37" fill="#1e1b18"/>' +
-        '<rect x="98" y="90" width="44" height="7" rx="3.5" fill="#1e293b" stroke="#475569" stroke-width="1"/>' +
-        '<rect x="105" y="97" width="30" height="17" rx="3" fill="#0f172a"/>';
+        (pose !== 'self_press' ? '<rect x="74" y="42" width="8" height="46" rx="3" fill="#334155"/>' : '') +
+        '<rect x="82" y="84" width="44" height="8" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1"/>' +
+        '<line x1="104" y1="36" x2="152" y2="36" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.75"/>' +
+        '<ellipse cx="106" cy="54" rx="' + (18 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<circle cx="' + (seatX + 12) + '" cy="34" r="8.5" fill="' + sk + '"/>' +
+        '<path d="M' + seatX + ' 44 L' + (seatX + 20) + ' 44 L' + (seatX + 22) + ' 84 L' + seatX + ' 84 Z" fill="' + tk + '"/>' +
+        '<polyline points="' + (seatX + 18) + ',80 132,82 138,112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+        (pose === 'chest_press'
+          ? '<line x1="88" y1="16" x2="' + hX + '" y2="54" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>'
+          : '<line x1="56" y1="54" x2="' + hX + '" y2="54" stroke="#94a3b8" stroke-width="2"/>') +
+        '<polyline points="' + (seatX + 10) + ',50 ' + elbX + ',' + elbY + ' ' + hX + ',54" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+        (pose === 'conv_press' ? '<circle cx="' + hX + '" cy="54" r="4" fill="#38bdf8"/>' : '');
       break;
     }
 
-    case 'dbrow': {
-      var dbY = lerp(94, 66);
-      var elbY2 = lerp(76, 46);
+    // INCLINE PRESSES (Incline Bench, Cable Incline, Converging Incline)
+    case 'inc_press':
+    case 'cable_inc':
+    case 'conv_inc': {
+      var hX2 = lerp(104, 148);
+      var hY2 = lerp(52, 24);
+      var elbX2 = lerp(84, 126);
+      var elbY2 = lerp(64, 38);
       body =
-        '<rect x="64" y="78" width="114" height="9" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>' +
-        '<rect x="76" y="87" width="6" height="27" fill="#334155"/>' +
-        '<rect x="160" y="87" width="6" height="27" fill="#334155"/>' +
-        '<line x1="96" y1="94" x2="96" y2="66" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<ellipse cx="126" cy="54" rx="' + (22 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M98 78 L112 64 L126 78" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
-        '<path d="M98 63 L80 90 L74 112" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<path d="M98 58 L148 48 L151 62 L102 68 Z" fill="' + tk + '"/>' +
-        '<circle cx="160" cy="48" r="8.5" fill="' + sk + '"/>' +
-        '<line x1="146" y1="54" x2="152" y2="78" stroke="' + sk + '" stroke-width="7" stroke-linecap="round"/>' +
-        '<polyline points="124,56 114,' + elbY2 + ' 116,' + dbY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<rect x="103" y="' + (dbY - 4) + '" width="26" height="11" rx="3" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>';
+        '<line x1="74" y1="44" x2="86" y2="86" stroke="#334155" stroke-width="8" stroke-linecap="round"/>' +
+        '<rect x="84" y="84" width="44" height="8" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1"/>' +
+        '<line x1="106" y1="44" x2="148" y2="18" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.75"/>' +
+        '<ellipse cx="104" cy="52" rx="' + (18 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<circle cx="92" cy="34" r="8.5" fill="' + sk + '"/>' +
+        '<path d="M82 44 L102 44 L110 84 L90 84 Z" fill="' + tk + '"/>' +
+        '<polyline points="106,80 134,82 140,112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+        (pose === 'inc_press'
+          ? '<line x1="92" y1="14" x2="' + hX2 + '" y2="' + hY2 + '" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>'
+          : '<line x1="56" y1="68" x2="' + hX2 + '" y2="' + hY2 + '" stroke="#94a3b8" stroke-width="2"/>') +
+        '<polyline points="94,48 ' + elbX2 + ',' + elbY2 + ' ' + hX2 + ',' + hY2 + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
       break;
     }
 
-    case 'cablerow': {
-      var hX = lerp(74, 126);
-      var lean = lerp(124, 146);
+    // DECLINE PRESSES (Decline Bench, Cable Decline, Converging Decline)
+    case 'dec_press':
+    case 'cable_dec':
+    case 'conv_dec': {
+      var hX3 = lerp(104, 152);
+      var hY3 = lerp(58, 66);
       body =
-        '<rect x="28" y="16" width="14" height="98" rx="3" fill="#334155"/>' +
-        '<line x1="42" y1="74" x2="' + hX + '" y2="74" stroke="#94a3b8" stroke-width="2"/>' +
-        '<line x1="74" y1="62" x2="126" y2="62" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<rect x="86" y="84" width="96" height="9" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>' +
-        '<polygon points="56,74 68,74 62,92 52,92" fill="#475569"/>' +
-        '<ellipse cx="' + lean + '" cy="58" rx="' + (19 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M126 84 L88 84 L62 78" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
-        '<path d="M' + (lean - 12) + ' 46 L' + (lean + 8) + ' 46 L148 84 L128 84 Z" fill="' + tk + '"/>' +
-        '<circle cx="' + (lean - 2) + '" cy="34" r="8.5" fill="' + sk + '"/>' +
-        '<polyline points="' + (lean - 8) + ',52 ' + ((lean + hX) / 2) + ',76 ' + hX + ',74" stroke="' + sk + '" stroke-width="7.5" fill="none" stroke-linecap="round"/>' +
-        '<rect x="' + (hX - 4) + '" y="69" width="8" height="10" rx="2" fill="#cbd5e1"/>';
+        '<line x1="72" y1="48" x2="88" y2="86" stroke="#334155" stroke-width="8" stroke-linecap="round"/>' +
+        '<rect x="86" y="84" width="44" height="8" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1"/>' +
+        '<line x1="106" y1="46" x2="152" y2="54" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.75"/>' +
+        '<ellipse cx="106" cy="58" rx="' + (18 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<circle cx="90" cy="36" r="8.5" fill="' + sk + '"/>' +
+        '<path d="M82 46 L102 46 L112 84 L92 84 Z" fill="' + tk + '"/>' +
+        '<polyline points="108,80 134,82 140,112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+        '<line x1="56" y1="56" x2="' + hX3 + '" y2="' + hY3 + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<polyline points="96,52 ' + lerp(84, 126) + ',64 ' + hX3 + ',' + hY3 + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
       break;
     }
 
-    case 'pullup': {
-      var dy = lerp(24, 0);
+    // CHEST FLYES (Cable Pec Fly, Cable Incline Fly, Cable Low Fly)
+    case 'pec_fly':
+    case 'inc_fly':
+    case 'low_fly': {
+      var startY = pose === 'low_fly' ? 88 : 54;
+      var endY = pose === 'inc_fly' ? 32 : (pose === 'low_fly' ? 46 : 52);
+      var fX = lerp(74, 148);
+      var fY = lerp(startY, endY);
       body =
-        '<rect x="64" y="14" width="112" height="5" rx="2.5" fill="#94a3b8"/>' +
-        '<rect x="64" y="14" width="5" height="100" fill="#475569"/>' +
-        '<rect x="171" y="14" width="5" height="100" fill="#475569"/>' +
-        '<line x1="184" y1="68" x2="184" y2="38" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<ellipse cx="120" cy="' + (56 + dy) + '" rx="' + (24 * pulseScale).toFixed(1) + '" ry="' + (16 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<polyline points="86,18 ' + lerp(90, 96) + ',' + (38 + dy * 0.7) + ' 104,' + (46 + dy) + '" stroke="' + sk + '" stroke-width="7.5" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="154,18 ' + lerp(150, 144) + ',' + (38 + dy * 0.7) + ' 136,' + (46 + dy) + '" stroke="' + sk + '" stroke-width="7.5" fill="none" stroke-linecap="round"/>' +
-        '<path d="M103 ' + (42 + dy) + ' L137 ' + (42 + dy) + ' L131 ' + (78 + dy) + ' L109 ' + (78 + dy) + ' Z" fill="' + tk + '"/>' +
-        '<circle cx="120" cy="' + (27 + dy) + '" r="8.5" fill="' + sk + '"/>' +
-        '<path d="M111 ' + (78 + dy) + ' L113 ' + (104 + dy * 0.4) + ' M129 ' + (78 + dy) + ' L127 ' + (104 + dy * 0.4) + '" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>';
+        '<rect x="76" y="42" width="8" height="46" rx="3" fill="#334155"/>' +
+        '<rect x="84" y="84" width="44" height="8" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1"/>' +
+        '<path d="M76 ' + startY + ' Q112 ' + (startY - 12) + ' 148 ' + endY + '" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" fill="none" marker-end="' + arr + '" opacity="0.75"/>' +
+        '<ellipse cx="106" cy="54" rx="' + (19 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<circle cx="96" cy="34" r="8.5" fill="' + sk + '"/>' +
+        '<path d="M86 44 L106 44 L108 84 L88 84 Z" fill="' + tk + '"/>' +
+        '<polyline points="104,80 132,82 138,112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+        '<line x1="56" y1="' + (pose === 'low_fly' ? 96 : 54) + '" x2="' + fX + '" y2="' + fY + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<path d="M96 48 Q118 ' + ((48 + fY) / 2 + 8) + ' ' + fX + ' ' + fY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
       break;
     }
 
-    case 'dbcurl':
-    case 'hammer':
-    case 'conc': {
-      var lWristX = lerp(94, 86);
-      var lWristY = lerp(84, 46);
-      var rWristX = lerp(146, 152);
-      var rWristY = lerp(82, 54);
+    // SHOULDERS (Shoulder Press, Cable Shoulder Press, Converging Shoulder Press)
+    case 'sh_press':
+    case 'cable_sh':
+    case 'conv_sh': {
+      var sY = lerp(42, 14);
+      var sX = pose === 'conv_sh' ? lerp(94, 114) : 94;
       body =
-        '<path d="M74 84 Q68 64 78 46" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" fill="none" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<ellipse cx="94" cy="54" rx="' + (13 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<ellipse cx="146" cy="54" rx="' + (13 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M102 42 L138 42 L134 84 L106 84 Z" fill="' + tk + '"/>' +
-        '<circle cx="120" cy="28" r="9.5" fill="' + sk + '"/>' +
-        '<path d="M111 25 Q120 16 129 25" fill="#1e1b18"/>' +
-        '<path d="M108 84 L104 114 M132 84 L136 114" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>' +
-        '<polyline points="103,46 96,66 ' + lWristX + ',' + lWristY + '" stroke="' + sk + '" stroke-width="8.5" fill="none" stroke-linecap="round"/>' +
-        '<rect x="' + (lWristX - 12) + '" y="' + (lWristY - 6) + '" width="24" height="11" rx="3" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>' +
-        '<polyline points="137,46 144,68 ' + rWristX + ',' + rWristY + '" stroke="' + sk + '" stroke-width="8.5" fill="none" stroke-linecap="round"/>' +
-        '<rect x="' + (rWristX - 12) + '" y="' + (rWristY - 6) + '" width="24" height="11" rx="3" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>';
-      break;
-    }
-
-    case 'bbcurl': {
-      var barY2 = lerp(84, 48);
-      body =
-        '<path d="M58 84 Q52 64 58 48" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" fill="none" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<ellipse cx="94" cy="56" rx="' + (13 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<ellipse cx="146" cy="56" rx="' + (13 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M102 42 L138 42 L134 84 L106 84 Z" fill="' + tk + '"/>' +
-        '<circle cx="120" cy="28" r="9.5" fill="' + sk + '"/>' +
-        '<path d="M108 84 L105 114 M132 84 L135 114" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>' +
-        '<polyline points="102,46 96,66 92,' + barY2 + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="138,46 144,66 148,' + barY2 + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<line x1="66" y1="' + barY2 + '" x2="174" y2="' + barY2 + '" stroke="#cbd5e1" stroke-width="3.5"/>' +
-        '<rect x="64" y="' + (barY2 - 11) + '" width="9" height="22" rx="2.5" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>' +
-        '<rect x="167" y="' + (barY2 - 11) + '" width="9" height="22" rx="2.5" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>';
-      break;
-    }
-
-    case 'bench':
-    case 'skull': {
-      var barY3 = lerp(68, 34);
-      var elbX2 = lerp(118, 108);
-      var elbY3 = lerp(68, 54);
-      body =
-        '<rect x="86" y="16" width="5" height="98" fill="#475569"/>' +
-        '<rect x="148" y="16" width="5" height="98" fill="#475569"/>' +
-        '<line x1="172" y1="68" x2="172" y2="34" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<rect x="62" y="84" width="114" height="8" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>' +
-        '<rect x="76" y="92" width="6" height="22" fill="#334155"/>' +
-        '<rect x="158" y="92" width="6" height="22" fill="#334155"/>' +
-        '<ellipse cx="114" cy="74" rx="' + (20 * pulseScale).toFixed(1) + '" ry="' + (11 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<circle cx="76" cy="76" r="8" fill="' + sk + '"/>' +
-        '<rect x="86" y="73" width="52" height="11" rx="4" fill="' + tk + '"/>' +
-        '<polyline points="138,78 164,82 170,112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="108,74 ' + elbX2 + ',' + elbY3 + ' 108,' + barY3 + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<line x1="60" y1="' + barY3 + '" x2="160" y2="' + barY3 + '" stroke="#cbd5e1" stroke-width="3.5"/>' +
-        '<circle cx="72" cy="' + barY3 + '" r="15" fill="' + pl + '" stroke="#94a3b8" stroke-width="1.5"/>' +
-        '<circle cx="148" cy="' + barY3 + '" r="15" fill="' + pl + '" stroke="#94a3b8" stroke-width="1.5"/>';
-      break;
-    }
-
-    case 'incline': {
-      var dbY2 = lerp(52, 24);
-      body =
-        '<line x1="74" y1="90" x2="124" y2="54" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>' +
-        '<line x1="124" y1="90" x2="162" y2="90" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>' +
-        '<rect x="86" y="82" width="5" height="32" fill="#334155"/>' +
-        '<rect x="150" y="90" width="5" height="24" fill="#334155"/>' +
-        '<line x1="130" y1="52" x2="132" y2="24" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<ellipse cx="110" cy="60" rx="' + (19 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<circle cx="84" cy="48" r="8" fill="' + sk + '"/>' +
-        '<path d="M90 54 L126 82 L118 89 L83 61 Z" fill="' + tk + '"/>' +
-        '<polyline points="124,84 152,86 160,112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
-        '<line x1="102" y1="58" x2="106" y2="' + dbY2 + '" stroke="' + sk + '" stroke-width="8" stroke-linecap="round"/>' +
-        '<rect x="92" y="' + (dbY2 - 5) + '" width="28" height="10" rx="3" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>';
-      break;
-    }
-
-    case 'fly': {
-      var hLx = lerp(58, 108);
-      var hRx = lerp(182, 132);
-      var hY = lerp(42, 54);
-      body =
-        '<rect x="34" y="14" width="10" height="100" rx="2" fill="#334155"/>' +
-        '<rect x="196" y="14" width="10" height="100" rx="2" fill="#334155"/>' +
-        '<ellipse cx="120" cy="56" rx="' + (22 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M102 42 L138 42 L134 84 L106 84 Z" fill="' + tk + '"/>' +
-        '<circle cx="120" cy="28" r="9" fill="' + sk + '"/>' +
-        '<path d="M108 84 L102 114 M132 84 L138 114" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>' +
-        '<path d="M102 46 Q80 56 ' + hLx + ' ' + hY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<path d="M138 46 Q160 56 ' + hRx + ' ' + hY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<line x1="44" y1="36" x2="' + hLx + '" y2="' + hY + '" stroke="#94a3b8" stroke-width="1.8"/>' +
-        '<line x1="196" y1="36" x2="' + hRx + '" y2="' + hY + '" stroke="#94a3b8" stroke-width="1.8"/>';
-      break;
-    }
-
-    case 'pushup':
-    case 'dips': {
-      var dropY = lerp(16, 0);
-      body =
-        '<ellipse cx="132" cy="' + (68 + dropY * 0.7) + '" rx="' + (20 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<circle cx="168" cy="' + (64 + dropY) + '" r="8" fill="' + sk + '"/>' +
-        '<path d="M98 ' + (84 + dropY * 0.4) + ' L156 ' + (66 + dropY) + ' L160 ' + (76 + dropY) + ' L102 ' + (93 + dropY * 0.4) + ' Z" fill="' + tk + '"/>' +
-        '<polyline points="150,' + (74 + dropY) + ' ' + lerp(162, 152) + ',' + (92 + dropY * 0.5) + ' 156,112" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="100,' + (88 + dropY * 0.4) + ' 56,112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>';
-      break;
-    }
-
-    case 'triext': {
-      var dbY3 = lerp(42, 12);
-      body =
-        '<ellipse cx="102" cy="36" rx="' + (12 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<ellipse cx="138" cy="36" rx="' + (12 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M102 48 L138 48 L134 90 L106 90 Z" fill="' + tk + '"/>' +
-        '<circle cx="120" cy="36" r="9" fill="' + sk + '"/>' +
-        '<polyline points="103,50 104,24 118,' + (dbY3 + 4) + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="137,50 136,24 122,' + (dbY3 + 4) + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<rect x="106" y="' + dbY3 + '" width="28" height="11" rx="3" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>' +
-        '<rect x="96" y="92" width="48" height="10" rx="4" fill="#1e293b"/>';
-      break;
-    }
-
-    case 'tripush': {
-      var hY2 = lerp(52, 82);
-      body =
-        '<rect x="52" y="12" width="16" height="102" rx="3" fill="#334155"/>' +
-        '<line x1="60" y1="14" x2="96" y2="14" stroke="#64748b" stroke-width="4"/>' +
-        '<line x1="96" y1="14" x2="96" y2="' + (hY2 - 10) + '" stroke="#94a3b8" stroke-width="2"/>' +
-        '<line x1="80" y1="52" x2="80" y2="82" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<ellipse cx="120" cy="54" rx="' + (13 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M112 42 L134 42 L132 84 L112 84 Z" fill="' + tk + '"/>' +
-        '<circle cx="123" cy="28" r="9" fill="' + sk + '"/>' +
-        '<path d="M116 84 L112 114 M128 84 L134 114" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>' +
-        '<polyline points="118,46 116,60 96,' + hY2 + '" stroke="' + sk + '" stroke-width="8.5" fill="none" stroke-linecap="round"/>' +
-        '<path d="M96 ' + (hY2 - 10) + ' L88 ' + (hY2 + 4) + ' M96 ' + (hY2 - 10) + ' L103 ' + (hY2 + 4) + '" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>';
-      break;
-    }
-
-    case 'squat': {
-      var sqY = lerp(24, 0);
-      var kneeOut = lerp(16, 0);
-      body =
-        '<rect x="74" y="14" width="5" height="100" fill="#475569"/>' +
-        '<rect x="161" y="14" width="5" height="100" fill="#475569"/>' +
-        '<line x1="194" y1="68" x2="194" y2="42" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<ellipse cx="104" cy="' + (76 + sqY * 0.5) + '" rx="' + (17 * pulseScale).toFixed(1) + '" ry="' + (15 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<ellipse cx="136" cy="' + (76 + sqY * 0.5) + '" rx="' + (17 * pulseScale).toFixed(1) + '" ry="' + (15 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M106 ' + (42 + sqY) + ' L134 ' + (42 + sqY) + ' L130 ' + (70 + sqY) + ' L108 ' + (70 + sqY) + ' Z" fill="' + tk + '"/>' +
-        '<circle cx="120" cy="' + (29 + sqY) + '" r="9" fill="' + sk + '"/>' +
-        '<polyline points="110,' + (70 + sqY) + ' ' + (102 - kneeOut) + ',' + (86 + sqY * 0.5) + ' 102,112" stroke="#1e293b" stroke-width="10" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="128,' + (70 + sqY) + ' ' + (136 + kneeOut) + ',' + (86 + sqY * 0.5) + ' 136,112" stroke="#1e293b" stroke-width="10" fill="none" stroke-linecap="round"/>' +
-        '<line x1="56" y1="' + (41 + sqY) + '" x2="184" y2="' + (41 + sqY) + '" stroke="#cbd5e1" stroke-width="4"/>' +
-        '<rect x="54" y="' + (25 + sqY) + '" width="10" height="32" rx="3" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>' +
-        '<rect x="176" y="' + (25 + sqY) + '" width="10" height="32" rx="3" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>';
-      break;
-    }
-
-    case 'rdl': {
-      var shX = lerp(146, 118);
-      var shY = lerp(52, 34);
-      var barY4 = lerp(96, 74);
-      body =
-        '<ellipse cx="102" cy="76" rx="' + (15 * pulseScale).toFixed(1) + '" ry="' + (18 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<polyline points="104,68 94,90 96,112" stroke="#1e293b" stroke-width="10" fill="none" stroke-linecap="round"/>' +
-        '<path d="M102 64 L' + shX + ' ' + shY + ' L' + (shX + 5) + ' ' + (shY + 12) + ' L108 74 Z" fill="' + tk + '"/>' +
-        '<circle cx="' + (shX + 12) + '" cy="' + (shY - 2) + '" r="8.5" fill="' + sk + '"/>' +
-        '<line x1="' + (shX - 4) + '" y1="' + (shY + 8) + '" x2="134" y2="' + barY4 + '" stroke="' + sk + '" stroke-width="8" stroke-linecap="round"/>' +
-        '<line x1="88" y1="' + barY4 + '" x2="176" y2="' + barY4 + '" stroke="#cbd5e1" stroke-width="3.5"/>' +
-        '<circle cx="102" cy="' + barY4 + '" r="15" fill="' + pl + '" stroke="#94a3b8" stroke-width="1.5"/>' +
-        '<circle cx="162" cy="' + barY4 + '" r="15" fill="' + pl + '" stroke="#94a3b8" stroke-width="1.5"/>';
-      break;
-    }
-
-    case 'legpress': {
-      var kX = lerp(110, 134);
-      var kY = lerp(62, 74);
-      var sledX = lerp(136, 162);
-      body =
-        '<path d="M62 72 L86 98 L120 98" stroke="#1e293b" stroke-width="10" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="122" cy="74" rx="' + (20 * pulseScale).toFixed(1) + '" ry="' + (15 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<circle cx="72" cy="60" r="8" fill="' + sk + '"/>' +
-        '<path d="M78 68 L106 92 L98 99 L71 75 Z" fill="' + tk + '"/>' +
-        '<polyline points="104,92 ' + kX + ',' + kY + ' ' + sledX + ',52" stroke="#1e293b" stroke-width="10" fill="none" stroke-linecap="round"/>' +
-        '<line x1="' + (sledX - 6) + '" y1="34" x2="' + (sledX + 16) + '" y2="68" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>';
-      break;
-    }
-
-    case 'lunge':
-    case 'calf': {
-      var dip = lerp(16, 0);
-      body =
-        '<ellipse cx="134" cy="' + (82 + dip * 0.4) + '" rx="' + (17 * pulseScale).toFixed(1) + '" ry="' + (15 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<ellipse cx="96" cy="' + (88 + dip * 0.4) + '" rx="' + (15 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M108 ' + (38 + dip) + ' L130 ' + (38 + dip) + ' L128 ' + (70 + dip) + ' L108 ' + (70 + dip) + ' Z" fill="' + tk + '"/>' +
-        '<circle cx="119" cy="' + (24 + dip) + '" r="8.5" fill="' + sk + '"/>' +
-        '<polyline points="114,' + (70 + dip) + ' 146,' + (80 + dip * 0.4) + ' 146,112" stroke="#1e293b" stroke-width="9.5" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="118,' + (70 + dip) + ' 88,' + (92 + dip * 0.4) + ' 74,96" stroke="#1e293b" stroke-width="9.5" fill="none" stroke-linecap="round"/>' +
-        '<rect x="96" y="' + (68 + dip) + '" width="18" height="8" rx="2.5" fill="' + pl + '"/>' +
-        '<rect x="126" y="' + (68 + dip) + '" width="18" height="8" rx="2.5" fill="' + pl + '"/>';
-      break;
-    }
-
-    case 'legcurl': {
-      var ankX = lerp(74, 102);
-      var ankY = lerp(76, 44);
-      body =
-        '<rect x="56" y="84" width="128" height="8" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>' +
-        '<ellipse cx="94" cy="72" rx="' + (19 * pulseScale).toFixed(1) + '" ry="' + (11 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<circle cx="164" cy="72" r="8" fill="' + sk + '"/>' +
-        '<rect x="114" y="72" width="42" height="10" rx="4" fill="' + tk + '"/>' +
-        '<polyline points="114,77 84,77 ' + ankX + ',' + ankY + '" stroke="#1e293b" stroke-width="9.5" fill="none" stroke-linecap="round"/>' +
-        '<circle cx="' + ankX + '" cy="' + ankY + '" r="7" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>';
-      break;
-    }
-
-    case 'latraise': {
-      var lHx = lerp(94, 52);
-      var lHy = lerp(84, 44);
-      var rHx = lerp(146, 188);
-      var rHy = lerp(84, 44);
-      body =
-        '<path d="M86 84 Q62 72 52 46" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" fill="none" marker-end="' + arr + '" opacity="0.7"/>' +
-        '<ellipse cx="96" cy="48" rx="' + (15 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<ellipse cx="144" cy="48" rx="' + (15 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M102 42 L138 42 L134 86 L106 86 Z" fill="' + tk + '"/>' +
-        '<circle cx="120" cy="27" r="9.5" fill="' + sk + '"/>' +
-        '<path d="M111 24 Q120 15 129 24" fill="#1e1b18"/>' +
-        '<path d="M108 86 L104 114 M132 86 L136 114" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>' +
-        '<line x1="102" y1="47" x2="' + lHx + '" y2="' + lHy + '" stroke="' + sk + '" stroke-width="8" stroke-linecap="round"/>' +
-        '<line x1="138" y1="47" x2="' + rHx + '" y2="' + rHy + '" stroke="' + sk + '" stroke-width="8" stroke-linecap="round"/>' +
-        '<rect x="' + (lHx - 9) + '" y="' + (lHy - 6) + '" width="18" height="11" rx="3" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>' +
-        '<rect x="' + (rHx - 9) + '" y="' + (rHy - 6) + '" width="18" height="11" rx="3" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>';
-      break;
-    }
-
-    case 'ohp': {
-      var barY5 = lerp(42, 16);
-      body =
-        '<line x1="194" y1="42" x2="194" y2="16" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.7"/>' +
+        '<line x1="184" y1="42" x2="184" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.75"/>' +
         '<ellipse cx="98" cy="46" rx="' + (14 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
         '<ellipse cx="142" cy="46" rx="' + (14 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
         '<path d="M102 46 L138 46 L134 88 L106 88 Z" fill="' + tk + '"/>' +
         '<circle cx="120" cy="34" r="9" fill="' + sk + '"/>' +
-        '<path d="M108 88 L105 114 M132 88 L135 114" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>' +
-        '<polyline points="102,48 ' + lerp(86, 92) + ',' + ((48 + barY5) / 2) + ' 92,' + barY5 + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="138,48 ' + lerp(154, 148) + ',' + ((48 + barY5) / 2) + ' 148,' + barY5 + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-        '<line x1="60" y1="' + barY5 + '" x2="180" y2="' + barY5 + '" stroke="#cbd5e1" stroke-width="3.5"/>' +
-        '<rect x="58" y="' + (barY5 - 10) + '" width="9" height="20" rx="2.5" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>' +
-        '<rect x="173" y="' + (barY5 - 10) + '" width="9" height="20" rx="2.5" fill="' + pl + '" stroke="#94a3b8" stroke-width="1"/>';
+        '<rect x="96" y="88" width="48" height="8" rx="3" fill="#1e293b"/>' +
+        '<path d="M104 92 L98 114 M136 92 L142 114" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>' +
+        '<polyline points="102,48 ' + lerp(84, 92) + ',' + ((48 + sY) / 2) + ' ' + sX + ',' + sY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+        '<polyline points="138,48 ' + lerp(156, 148) + ',' + ((48 + sY) / 2) + ' ' + (240 - sX) + ',' + sY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+        (pose === 'sh_press' ? '<path d="M84 ' + sY + ' L156 ' + sY + '" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>' : '');
       break;
     }
 
-    case 'facepull': {
-      var fHx = lerp(74, 122);
-      var fHy = lerp(42, 32);
+    // LATERAL & FRONT RAISES (Cable Lateral, Cable Front, Standing Cable Lateral, Standing Front)
+    case 'lat_raise':
+    case 'front_raise':
+    case 'st_lat':
+    case 'st_front': {
+      var lHx = lerp(94, 52), lHy = lerp(84, 44);
+      var rHx = lerp(146, 188), rHy = lerp(84, 44);
       body =
-        '<rect x="38" y="14" width="12" height="100" rx="2" fill="#334155"/>' +
-        '<line x1="50" y1="42" x2="' + fHx + '" y2="' + fHy + '" stroke="#94a3b8" stroke-width="2"/>' +
-        '<ellipse cx="142" cy="48" rx="' + (17 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<path d="M134 44 L154 44 L150 86 L134 86 Z" fill="' + tk + '"/>' +
-        '<circle cx="144" cy="30" r="9" fill="' + sk + '"/>' +
-        '<path d="M136 86 L130 114 M148 86 L156 114" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>' +
-        '<polyline points="138,48 112,42 ' + fHx + ',' + fHy + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
+        '<path d="M86 84 Q62 72 52 46" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" fill="none" marker-end="' + arr + '" opacity="0.75"/>' +
+        '<ellipse cx="96" cy="48" rx="' + (15 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<ellipse cx="144" cy="48" rx="' + (15 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M102 42 L138 42 L134 86 L106 86 Z" fill="' + tk + '"/>' +
+        '<circle cx="120" cy="27" r="9.5" fill="' + sk + '"/>' +
+        '<path d="M108 86 L104 114 M132 86 L136 114" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>' +
+        '<line x1="102" y1="47" x2="' + lHx + '" y2="' + lHy + '" stroke="' + sk + '" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="138" y1="47" x2="' + rHx + '" y2="' + rHy + '" stroke="' + sk + '" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="78" y1="108" x2="' + lHx + '" y2="' + lHy + '" stroke="#94a3b8" stroke-width="1.6"/>' +
+        '<line x1="162" y1="108" x2="' + rHx + '" y2="' + rHy + '" stroke="#94a3b8" stroke-width="1.6"/>';
       break;
     }
 
-    case 'legraise': {
-      var footX = lerp(124, 176);
-      var footY = lerp(108, 70);
+    // UPRIGHT ROW & SHRUGS
+    case 'upright_row':
+    case 'shrugs': {
+      var uY = pose === 'shrugs' ? lerp(84, 74) : lerp(84, 46);
+      var elbU = pose === 'shrugs' ? lerp(66, 62) : lerp(66, 40);
       body =
-        '<rect x="74" y="14" width="92" height="5" rx="2.5" fill="#94a3b8"/>' +
-        '<ellipse cx="120" cy="70" rx="' + (17 * pulseScale).toFixed(1) + '" ry="' + (15 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<polyline points="104,18 106,46" stroke="' + sk + '" stroke-width="7.5" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="136,18 134,46" stroke="' + sk + '" stroke-width="7.5" fill="none" stroke-linecap="round"/>' +
-        '<rect x="108" y="46" width="24" height="32" rx="5" fill="' + tk + '"/>' +
-        '<circle cx="120" cy="34" r="8.5" fill="' + sk + '"/>' +
-        '<polyline points="116,78 ' + lerp(122, 152) + ',' + lerp(94, 74) + ' ' + footX + ',' + footY + '" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>';
+        '<ellipse cx="104" cy="42" rx="' + (15 * pulseScale).toFixed(1) + '" ry="' + (11 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<ellipse cx="136" cy="42" rx="' + (15 * pulseScale).toFixed(1) + '" ry="' + (11 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M102 42 L138 42 L134 86 L106 86 Z" fill="' + tk + '"/>' +
+        '<circle cx="120" cy="27" r="9.5" fill="' + sk + '"/>' +
+        '<path d="M108 86 L104 114 M132 86 L136 114" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>' +
+        '<polyline points="102,46 ' + (pose === 'shrugs' ? 98 : 84) + ',' + elbU + ' 104,' + uY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+        '<polyline points="138,46 ' + (pose === 'shrugs' ? 142 : 156) + ',' + elbU + ' 136,' + uY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+        '<line x1="94" y1="' + uY + '" x2="146" y2="' + uY + '" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>' +
+        '<line x1="120" y1="112" x2="120" y2="' + uY + '" stroke="#94a3b8" stroke-width="2"/>';
       break;
     }
 
-    case 'crunch':
-    case 'plank': {
-      var lift = lerp(0, 6);
+    // ROTATOR CUFF (External Rotator, Internal Rotator)
+    case 'rotator': {
+      var rHandX = lerp(116, 156);
       body =
-        '<ellipse cx="120" cy="' + (82 - lift) + '" rx="' + (24 * pulseScale).toFixed(1) + '" ry="' + (11 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<circle cx="164" cy="' + (70 - lift) + '" r="8" fill="' + sk + '"/>' +
-        '<line x1="74" y1="86" x2="152" y2="' + (76 - lift) + '" stroke="' + tk + '" stroke-width="12" stroke-linecap="round"/>' +
-        '<polyline points="148,' + (78 - lift) + ' 148,106 166,106" stroke="' + sk + '" stroke-width="7.5" fill="none" stroke-linecap="round"/>' +
-        '<line x1="74" y1="86" x2="62" y2="106" stroke="#1e293b" stroke-width="8.5" stroke-linecap="round"/>';
+        '<ellipse cx="112" cy="48" rx="' + (14 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M104 42 L138 42 L134 86 L106 86 Z" fill="' + tk + '"/>' +
+        '<circle cx="120" cy="27" r="9.5" fill="' + sk + '"/>' +
+        '<path d="M108 86 L104 114 M132 86 L136 114" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>' +
+        '<line x1="56" y1="66" x2="' + rHandX + '" y2="66" stroke="#94a3b8" stroke-width="2"/>' +
+        '<polyline points="104,46 104,66 ' + rHandX + ',66" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
       break;
     }
 
-    case 'treadmill':
-    case 'stair': {
-      var st1 = lerp(128, 96);
-      var st2 = lerp(96, 128);
+    // BACK (Lat Pull Down, Low Cable Row, Mid Row, One Arm Row, Front Lat Pullover, Seated Mid Row, Self-Stabilizing Mid Row)
+    case 'lat_pull': {
+      var barY = lerp(22, 48);
+      var handX = lerp(84, 78);
       body =
-        '<line x1="56" y1="106" x2="182" y2="84" stroke="#334155" stroke-width="9" stroke-linecap="round"/>' +
-        '<line x1="168" y1="86" x2="160" y2="42" stroke="#475569" stroke-width="5"/>' +
-        '<rect x="142" y="38" width="28" height="7" rx="3" fill="#0ea5e9"/>' +
-        '<ellipse cx="114" cy="76" rx="' + (20 * pulseScale).toFixed(1) + '" ry="' + (16 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<circle cx="120" cy="28" r="8.5" fill="' + sk + '"/>' +
-        '<line x1="118" y1="38" x2="112" y2="66" stroke="' + tk + '" stroke-width="11" stroke-linecap="round"/>' +
-        '<polyline points="116,44 136,52 144,44" stroke="' + sk + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="112,66 ' + st1 + ',82 ' + (st1 - 4) + ',96" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="112,66 ' + st2 + ',86 ' + (st2 - 8) + ',102" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>';
+        '<line x1="120" y1="12" x2="120" y2="' + barY + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<line x1="66" y1="22" x2="66" y2="48" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.75"/>' +
+        '<ellipse cx="120" cy="68" rx="' + (24 * pulseScale).toFixed(1) + '" ry="' + (16 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<polyline points="' + handX + ',' + (barY + 5) + ' ' + lerp(94, 88) + ',' + lerp(38, 66) + ' 102,58" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+        '<polyline points="' + (240 - handX) + ',' + (barY + 5) + ' ' + lerp(146, 152) + ',' + lerp(38, 66) + ' 138,58" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+        '<path d="M' + (handX - 6) + ' ' + (barY + 6) + ' L94 ' + barY + ' L146 ' + barY + ' L' + (246 - handX) + ' ' + (barY + 6) + '" stroke="#cbd5e1" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+        '<path d="M101 52 L139 52 L133 88 L107 88 Z" fill="' + tk + '"/>' +
+        '<circle cx="120" cy="40" r="9" fill="' + sk + '"/>' +
+        '<rect x="98" y="90" width="44" height="7" rx="3.5" fill="#1e293b"/>';
       break;
     }
 
-    case 'run': {
-      var r1 = lerp(142, 92);
-      var r2 = lerp(92, 142);
+    case 'low_row':
+    case 'mid_row':
+    case 'one_row':
+    case 'seated_row':
+    case 'self_row': {
+      var rhX = lerp(74, 128);
+      var lean = lerp(122, 146);
+      var pullY = pose === 'low_row' ? 76 : 58;
       body =
-        '<ellipse cx="116" cy="74" rx="' + (22 * pulseScale).toFixed(1) + '" ry="' + (16 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<circle cx="132" cy="26" r="8.5" fill="' + sk + '"/>' +
-        '<line x1="126" y1="36" x2="114" y2="66" stroke="' + tk + '" stroke-width="11" stroke-linecap="round"/>' +
-        '<polyline points="122,42 144,50 154,38" stroke="' + sk + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="122,42 98,52 88,42" stroke="' + sk + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="114,66 ' + r1 + ',82 ' + (r1 - 6) + ',106" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="114,66 ' + r2 + ',86 ' + (r2 - 12) + ',102" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>';
+        '<line x1="56" y1="' + pullY + '" x2="' + rhX + '" y2="' + pullY + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<line x1="74" y1="44" x2="128" y2="44" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.75"/>' +
+        '<ellipse cx="' + lean + '" cy="56" rx="' + (20 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        (pose === 'self_row'
+          ? '<path d="M' + (lean - 6) + ' 84 L' + (lean - 8) + ' 114 M' + (lean + 6) + ' 84 L' + (lean + 10) + ' 114" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>'
+          : '<rect x="86" y="84" width="90" height="8" rx="3" fill="#1e293b"/><path d="M126 84 L88 84 L62 78" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>') +
+        '<path d="M' + (lean - 12) + ' 44 L' + (lean + 8) + ' 44 L' + (lean + 6) + ' 84 L' + (lean - 10) + ' 84 Z" fill="' + tk + '"/>' +
+        '<circle cx="' + (lean - 2) + '" cy="32" r="8.5" fill="' + sk + '"/>' +
+        '<polyline points="' + (lean - 8) + ',50 ' + ((lean + rhX) / 2 + 12) + ',' + (pullY + 8) + ' ' + rhX + ',' + pullY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
       break;
     }
 
-    case 'cycle': {
-      var pedX = lerp(110, 128);
-      var pedY = lerp(84, 98);
+    case 'pullover': {
+      var pHx = lerp(96, 134);
+      var pHy = lerp(18, 76);
       body =
-        '<circle cx="80" cy="96" r="16" stroke="#475569" stroke-width="4" fill="none"/>' +
-        '<circle cx="160" cy="96" r="16" stroke="#475569" stroke-width="4" fill="none"/>' +
-        '<polyline points="80,96 114,72 146,72 160,96" stroke="#0ea5e9" stroke-width="4" fill="none"/>' +
-        '<line x1="142" y1="54" x2="148" y2="72" stroke="#64748b" stroke-width="4"/>' +
-        '<ellipse cx="114" cy="78" rx="' + (17 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
-        '<circle cx="122" cy="30" r="8.5" fill="' + sk + '"/>' +
-        '<line x1="118" y1="40" x2="108" y2="68" stroke="' + tk + '" stroke-width="11" stroke-linecap="round"/>' +
-        '<polyline points="116,44 142,54" stroke="' + sk + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-        '<polyline points="108,68 ' + pedX + ',84 ' + pedX + ',' + pedY + '" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>';
+        '<rect x="84" y="84" width="44" height="8" rx="3" fill="#1e293b"/>' +
+        '<path d="M104 18 Q134 42 134 76" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" fill="none" marker-end="' + arr + '" opacity="0.75"/>' +
+        '<ellipse cx="104" cy="58" rx="' + (19 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<circle cx="96" cy="34" r="8.5" fill="' + sk + '"/>' +
+        '<path d="M86 44 L106 44 L108 84 L88 84 Z" fill="' + tk + '"/>' +
+        '<polyline points="104,80 132,82 138,112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+        '<line x1="60" y1="14" x2="' + pHx + '" y2="' + pHy + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<line x1="96" y1="46" x2="' + pHx + '" y2="' + pHy + '" stroke="' + sk + '" stroke-width="8" stroke-linecap="round"/>';
+      break;
+    }
+
+    // ARMS: BICEPS & TRICEPS
+    case 'cable_curl':
+    case 'bar_curl':
+    case 'mid_curl': {
+      var cX = lerp(94, 114);
+      var cY = pose === 'mid_curl' ? lerp(56, 36) : lerp(84, 46);
+      body =
+        '<ellipse cx="112" cy="56" rx="' + (13 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M104 42 L134 42 L130 86 L104 86 Z" fill="' + tk + '"/>' +
+        '<circle cx="118" cy="28" r="9" fill="' + sk + '"/>' +
+        '<path d="M110 86 L106 114 M126 86 L132 114" stroke="#1e293b" stroke-width="9.5" stroke-linecap="round"/>' +
+        '<line x1="56" y1="' + (pose === 'mid_curl' ? 56 : 104) + '" x2="' + cX + '" y2="' + cY + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<polyline points="112,46 112,66 ' + cX + ',' + cY + '" stroke="' + sk + '" stroke-width="8.5" fill="none" stroke-linecap="round"/>';
+      break;
+    }
+
+    case 'ov_curl': {
+      var oX = lerp(92, 122);
+      var oY = lerp(24, 34);
+      body =
+        '<ellipse cx="112" cy="28" rx="' + (13 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M104 44 L132 44 L128 86 L104 86 Z" fill="' + tk + '"/>' +
+        '<circle cx="118" cy="30" r="9" fill="' + sk + '"/>' +
+        '<rect x="96" y="86" width="44" height="8" rx="3" fill="#1e293b"/>' +
+        '<line x1="60" y1="16" x2="' + oX + '" y2="' + oY + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<polyline points="112,46 108,24 ' + oX + ',' + oY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
+      break;
+    }
+
+    case 'tri_push': {
+      var tY = lerp(52, 84);
+      body =
+        '<line x1="88" y1="14" x2="88" y2="' + tY + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<line x1="74" y1="52" x2="74" y2="84" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="' + arr + '" opacity="0.75"/>' +
+        '<ellipse cx="116" cy="54" rx="' + (13 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M108 42 L132 42 L130 86 L108 86 Z" fill="' + tk + '"/>' +
+        '<circle cx="120" cy="28" r="9" fill="' + sk + '"/>' +
+        '<path d="M112 86 L108 114 M126 86 L132 114" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>' +
+        '<polyline points="114,46 112,62 88,' + tY + '" stroke="' + sk + '" stroke-width="8.5" fill="none" stroke-linecap="round"/>';
+      break;
+    }
+
+    case 'tri_ext':
+    case 'tri_high': {
+      var eX = lerp(94, 146);
+      var eY = lerp(32, 42);
+      body =
+        '<ellipse cx="106" cy="40" rx="' + (14 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M92 44 L114 44 L116 86 L94 86 Z" fill="' + tk + '"/>' +
+        '<circle cx="104" cy="32" r="8.5" fill="' + sk + '"/>' +
+        '<rect x="88" y="84" width="44" height="8" rx="3" fill="#1e293b"/>' +
+        '<line x1="56" y1="' + (pose === 'tri_high' ? 18 : 42) + '" x2="' + eX + '" y2="' + eY + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<polyline points="104,46 118,38 ' + eX + ',' + eY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
+      break;
+    }
+
+    case 'tri_kick': {
+      var kX = lerp(124, 166);
+      var kY = lerp(80, 56);
+      body =
+        '<ellipse cx="136" cy="54" rx="' + (15 * pulseScale).toFixed(1) + '" ry="' + (11 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M104 54 L146 50 L146 62 L104 64 Z" fill="' + tk + '"/>' +
+        '<circle cx="94" cy="54" r="8" fill="' + sk + '"/>' +
+        '<path d="M142 62 L148 114" stroke="#1e293b" stroke-width="9.5" stroke-linecap="round"/>' +
+        '<line x1="56" y1="96" x2="' + kX + '" y2="' + kY + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<polyline points="124,56 142,56 ' + kX + ',' + kY + '" stroke="' + sk + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
+      break;
+    }
+
+    // CORE (Ab Crunch, Reverse Crunch, Oblique Twist, Side Bends)
+    case 'ab_crunch': {
+      var crX = lerp(98, 128);
+      var crY = lerp(34, 54);
+      body =
+        '<ellipse cx="106" cy="66" rx="' + (16 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<rect x="86" y="84" width="44" height="8" rx="3" fill="#1e293b"/>' +
+        '<polyline points="126,84 140,86 144,112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+        '<path d="M90 84 L' + crX + ' ' + (crY + 10) + '" stroke="' + tk + '" stroke-width="14" stroke-linecap="round"/>' +
+        '<circle cx="' + (crX + 6) + '" cy="' + crY + '" r="8.5" fill="' + sk + '"/>' +
+        '<line x1="56" y1="34" x2="' + crX + '" y2="' + (crY + 8) + '" stroke="#94a3b8" stroke-width="2"/>';
+      break;
+    }
+
+    case 'rev_crunch': {
+      var knX = lerp(144, 114);
+      var knY = lerp(84, 52);
+      body =
+        '<ellipse cx="106" cy="68" rx="' + (17 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<rect x="84" y="84" width="44" height="8" rx="3" fill="#1e293b"/>' +
+        '<path d="M88 44 L106 44 L110 84 L92 84 Z" fill="' + tk + '"/>' +
+        '<circle cx="96" cy="32" r="8.5" fill="' + sk + '"/>' +
+        '<polyline points="108,82 ' + knX + ',' + knY + ' ' + (knX + 18) + ',' + (knY + 22) + '" stroke="#1e293b" stroke-width="9.5" fill="none" stroke-linecap="round"/>';
+      break;
+    }
+
+    case 'oblique':
+    case 'side_bend': {
+      var tilt = pose === 'side_bend' ? lerp(120, 144) : lerp(108, 134);
+      body =
+        '<ellipse cx="120" cy="66" rx="' + (18 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M106 84 L104 114 M134 84 L136 114" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>' +
+        '<path d="M104 84 L' + (tilt - 14) + ' 42 L' + (tilt + 14) + ' 42 L134 84 Z" fill="' + tk + '"/>' +
+        '<circle cx="' + tilt + '" cy="28" r="9" fill="' + sk + '"/>' +
+        '<line x1="56" y1="' + (pose === 'side_bend' ? 98 : 42) + '" x2="' + (tilt - 10) + '" y2="62" stroke="#94a3b8" stroke-width="2"/>';
+      break;
+    }
+
+    // LEGS (Leg Extension, Standing Leg Curl, Seated Leg Curl, Leg Press, Calf Raise, Hip Adduction, Hip Abduction, Glute Kick)
+    case 'leg_ext': {
+      var ftX = lerp(128, 166);
+      var ftY = lerp(110, 82);
+      body =
+        '<ellipse cx="124" cy="76" rx="' + (18 * pulseScale).toFixed(1) + '" ry="' + (12 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<rect x="82" y="84" width="44" height="8" rx="3" fill="#1e293b"/>' +
+        '<path d="M86 44 L104 44 L108 84 L90 84 Z" fill="' + tk + '"/>' +
+        '<circle cx="94" cy="32" r="8.5" fill="' + sk + '"/>' +
+        '<polyline points="104,82 128,82 ' + ftX + ',' + ftY + '" stroke="#1e293b" stroke-width="9.5" fill="none" stroke-linecap="round"/>';
+      break;
+    }
+
+    case 'st_curl':
+    case 'seat_curl': {
+      var hlkX = lerp(124, 154);
+      var hlkY = lerp(110, 74);
+      body =
+        '<ellipse cx="124" cy="76" rx="' + (18 * pulseScale).toFixed(1) + '" ry="' + (13 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M104 42 L124 42 L124 78 L104 78 Z" fill="' + tk + '"/>' +
+        '<circle cx="114" cy="28" r="8.5" fill="' + sk + '"/>' +
+        '<line x1="110" y1="78" x2="108" y2="114" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>' +
+        '<polyline points="118,78 122,86 ' + hlkX + ',' + hlkY + '" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>';
+      break;
+    }
+
+    case 'leg_press':
+    case 'calf_raise': {
+      var lpK = pose === 'calf_raise' ? 132 : lerp(108, 134);
+      var lpS = pose === 'calf_raise' ? lerp(156, 166) : lerp(134, 162);
+      body =
+        '<ellipse cx="' + (pose === 'calf_raise' ? 144 : 120) + '" cy="74" rx="' + (20 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<circle cx="74" cy="56" r="8" fill="' + sk + '"/>' +
+        '<path d="M80 64 L106 88 L98 96 L72 72 Z" fill="' + tk + '"/>' +
+        '<polyline points="104,88 ' + lpK + ',68 ' + lpS + ',52" stroke="#1e293b" stroke-width="10" fill="none" stroke-linecap="round"/>' +
+        '<line x1="' + (lpS - 6) + '" y1="34" x2="' + (lpS + 14) + '" y2="68" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>';
+      break;
+    }
+
+    case 'hip_add':
+    case 'hip_abd':
+    case 'glute_kick': {
+      var legX = pose === 'glute_kick' ? lerp(124, 168) : (pose === 'hip_abd' ? lerp(130, 166) : lerp(146, 110));
+      var legY = pose === 'glute_kick' ? lerp(112, 82) : lerp(112, 92);
+      body =
+        '<ellipse cx="122" cy="78" rx="' + (18 * pulseScale).toFixed(1) + '" ry="' + (14 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M106 42 L134 42 L130 82 L108 82 Z" fill="' + tk + '"/>' +
+        '<circle cx="120" cy="28" r="9" fill="' + sk + '"/>' +
+        '<line x1="114" y1="82" x2="112" y2="114" stroke="#1e293b" stroke-width="9.5" stroke-linecap="round"/>' +
+        '<line x1="126" y1="82" x2="' + legX + '" y2="' + legY + '" stroke="#1e293b" stroke-width="9.5" stroke-linecap="round"/>' +
+        '<line x1="56" y1="104" x2="' + legX + '" y2="' + legY + '" stroke="#94a3b8" stroke-width="1.8"/>';
+      break;
+    }
+
+    // SPORTS SPECIFIC / FUNCTIONAL (Golf Swing, Tennis Swing, Baseball Pitch)
+    case 'golf':
+    case 'tennis':
+    case 'baseball': {
+      var swX = lerp(84, 166);
+      var swY = pose === 'golf' ? lerp(92, 34) : (pose === 'baseball' ? lerp(32, 76) : lerp(74, 38));
+      body =
+        '<path d="M84 82 Q124 44 166 36" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" fill="none" marker-end="' + arr + '" opacity="0.75"/>' +
+        '<ellipse cx="122" cy="60" rx="' + (20 * pulseScale).toFixed(1) + '" ry="' + (16 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<path d="M108 42 L136 42 L132 84 L110 84 Z" fill="' + tk + '"/>' +
+        '<circle cx="122" cy="28" r="9" fill="' + sk + '"/>' +
+        '<path d="M112 84 L104 114 M130 84 L140 114" stroke="#1e293b" stroke-width="9.5" stroke-linecap="round"/>' +
+        '<line x1="56" y1="64" x2="' + swX + '" y2="' + swY + '" stroke="#94a3b8" stroke-width="2"/>' +
+        '<line x1="122" y1="48" x2="' + swX + '" y2="' + swY + '" stroke="' + sk + '" stroke-width="8" stroke-linecap="round"/>';
+      break;
+    }
+
+    // REST + WALK RECOVERY
+    case 'walk': {
+      var w1 = lerp(142, 96);
+      var w2 = lerp(96, 142);
+      body =
+        '<ellipse cx="118" cy="76" rx="' + (20 * pulseScale).toFixed(1) + '" ry="' + (15 * pulseScale).toFixed(1) + '" fill="' + ms + '"/>' +
+        '<circle cx="126" cy="26" r="8.5" fill="' + sk + '"/>' +
+        '<line x1="122" y1="36" x2="116" y2="66" stroke="' + tk + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<polyline points="120,42 140,52 148,42" stroke="' + sk + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+        '<polyline points="116,66 ' + w1 + ',86 ' + (w1 - 4) + ',112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+        '<polyline points="116,66 ' + w2 + ',86 ' + (w2 - 4) + ',112" stroke="#1e293b" stroke-width="9" fill="none" stroke-linecap="round"/>';
       break;
     }
 
@@ -1309,73 +1287,307 @@ function gymScene(pose, phase) {
 
 function pillClass(m) {
   var k = String(m || '').toLowerCase();
-  if (k.indexOf('back') >= 0) return 'p-back';
   if (k.indexOf('chest') >= 0) return 'p-chest';
+  if (k.indexOf('back') >= 0) return 'p-back';
   if (k.indexOf('leg') >= 0) return 'p-legs';
   if (k.indexOf('bicep') >= 0) return 'p-biceps';
   if (k.indexOf('tricep') >= 0) return 'p-triceps';
   if (k.indexOf('shoulder') >= 0) return 'p-shoulders';
-  if (k.indexOf('abs') >= 0 || k.indexOf('core') >= 0) return 'p-abs';
-  if (k.indexOf('cardio') >= 0) return 'p-cardio';
+  if (k.indexOf('core') >= 0 || k.indexOf('abs') >= 0) return 'p-core';
+  if (k.indexOf('functional') >= 0 || k.indexOf('sport') >= 0) return 'p-functional';
+  if (k.indexOf('walk') >= 0 || k.indexOf('recovery') >= 0) return 'p-walk';
   return 'p-custom';
 }
 
-// Complete Exercise Library matching your Tue–Sat Split
+// ALL 52 EXERCISES FROM THE BODYCRAFT EXERCISE GUIDE PDF + RECOVERY WALK SESSIONS
 var LIB = {
-  'Back & Biceps (Tue)': [
-    {id:'bb1', n:'Lat Pulldowns', m:'Back', s:'3×8–12', p:'pulldown', c:'Lean back slightly, pull the wide bar to upper chest, and squeeze shoulder blades down.'},
-    {id:'bb2', n:'One-Arm Dumbbell Rows', m:'Back', s:'3×10 each', p:'dbrow', c:'Brace one knee and hand on a flat bench, keep back flat, and drive dumbbell toward your hip.'},
-    {id:'bb3', n:'Seated Cable Rows', m:'Back', s:'3×10–12', p:'cablerow', c:'Keep chest proud, pull V-handle to lower ribs, and pause 1 second at full contraction.'},
-    {id:'bb4', n:'Pull-Ups', m:'Back', s:'3×6–10', p:'pullup', c:'Start from a controlled hang, pull chest toward bar without swinging legs, lower slowly.'},
-    {id:'bb5', n:'Dumbbell Curls', m:'Biceps', s:'3×10–12', p:'dbcurl', c:'Keep elbows pinned to sides and supinate wrists upward at the top for peak contraction.'},
-    {id:'bb6', n:'Hammer Curls', m:'Biceps', s:'3×12', p:'hammer', c:'Use a neutral palms-facing grip to build brachialis and forearm thickness.'},
-    {id:'bb7', n:'Barbell Curls', m:'Biceps', s:'3×8–10', p:'bbcurl', c:'Grip shoulder-width, avoid swinging torso, and control the 2-second lowering phase.'},
-    {id:'bb8', n:'Concentration Curls', m:'Biceps', s:'3×12 each', p:'conc', c:'Brace triceps firmly against inner thigh and curl smoothly with zero momentum.'}
+  'Tue — Chest & Core (17)': [
+    // 13 Chest Exercises (PDF Pages 6–18)
+    {id:'bc01', n:'Bench Press', m:'Chest', s:'2–3 × 6–12', p:'chest_press',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
+      v:'Use an underhand grip or a neutral grip. Changing the grip emphasizes different areas of the chest.',
+      c:'Adjust seat back upright and handles even with front of chest (not too far back to avoid shoulder strain). Grab overhand, press away without locking elbows, return slowly.'},
+    {id:'bc02', n:'Cable Bench Press', m:'Chest', s:'2–3 × 6–12', p:'cable_press',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
+      v:'Underhand grip, neutral grip, karate-punch wrist twist, adjustable arm width, or single-arm alternating press.',
+      c:'Adjust seat back upright and Functional Training Arms to chest height. Sit upright, grab cable handles overhand, press away from chest, and return slowly.'},
+    {id:'bc03', n:'Converging Bench Press', m:'Chest', s:'2–3 × 6–12', p:'conv_press',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
+      v:'Underhand grip, neutral grip, wrist twist, or varied Functional Training Arm width.',
+      c:'Set Functional Training Arms to chest height and sit upright. Press cable handles forward while converging your arms together to the middle for peak inner-chest squeeze.'},
+    {id:'bc04', n:'Incline Bench Press', m:'Chest', s:'2–3 × 6–12', p:'inc_press',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
+      v:'Use an underhand grip or neutral grip to shift upper-chest and front-delt emphasis.',
+      c:'Adjust seat back to an INCLINE hole so it forces a slight forward lean, handles even with front of chest. Press away from upper chest and return slowly.'},
+    {id:'bc05', n:'Cable Incline Bench Press', m:'Chest', s:'2–3 × 6–12', p:'cable_inc',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
+      v:'Underhand/neutral grip, wrist twist, varied arm width, or single-arm execution.',
+      c:'Set seat back upright and Functional Training Arms to chest height. Grab handles overhand and press upward at roughly a 45-degree angle without locking elbows.'},
+    {id:'bc06', n:'Converging Incline Press', m:'Chest', s:'2–3 × 6–12', p:'conv_inc',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
+      v:'Underhand/neutral grip, karate-punch wrist twist, varied width, or one arm at a time.',
+      c:'Set Functional Training Arms to chest height. Press away and upward at a 45-degree angle while bringing your hands together at the top. Lower slowly.'},
+    {id:'bc07', n:'Decline Bench Press', m:'Chest', s:'2–3 × 6–12', p:'dec_press',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
+      v:'Use an underhand grip or neutral grip to vary lower-sternal chest recruitment.',
+      c:'Adjust seat back to the SHOULDER position, sit on front edge of seat leaning back, handles even with chest. Press away without locking elbows and return slowly.'},
+    {id:'bc08', n:'Cable Decline Bench Press', m:'Chest', s:'2–3 × 6–12', p:'cable_dec',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
+      v:'Underhand/neutral grip, wrist twist, varied arm width, or single-arm press.',
+      c:'Set seat back to an INCLINE hole for a forward lean and Functional Training Arms to chest height. Press cable handles parallel to the floor and return slowly.'},
+    {id:'bc09', n:'Converging Decline Bench Press', m:'Chest', s:'2–3 × 6–12', p:'conv_dec',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
+      v:'Underhand/neutral grip, wrist twist, varied arm width, or one arm at a time.',
+      c:'With seat back in an INCLINE hole for a forward lean, press cable handles parallel to the floor while converging hands together in front of lower chest.'},
+    {id:'bc10', n:'Self Stabilizing Chest Press', m:'Chest', s:'2–3 × 10–15', p:'self_press',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps, Core Stabilizers',
+      v:'Underhand grip, neutral grip, wrist twist, or varied Functional Training Arm width.',
+      c:'Sit forward on the seat WITHOUT back support using lighter weight so core stabilizers engage. Press cable handles straight out from chest and return slowly.'},
+    {id:'bc11', n:'Cable Pec Fly', m:'Chest', s:'2–3 × 10–15', p:'pec_fly',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder)',
+      v:'Can be performed two arms together or one arm at a time for unilateral chest isolation.',
+      c:'Adjust seat back to an incline hole and Functional Training Arms to widest position. Lean back slightly, hold handles with neutral grip, and sweep arms together in a wide arc.'},
+    {id:'bc12', n:'Cable Incline Fly', m:'Chest', s:'2–3 × 10–15', p:'inc_fly',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder)',
+      v:'Perform bilaterally or one arm at a time for focused upper-pec contraction.',
+      c:'Set seat back upright and Functional Training Arms to widest position. Sit tall with neutral grip and sweep arms together and upward in a circular motion.'},
+    {id:'bc13', n:'Cable Low Fly', m:'Chest', s:'2–3 × 10–15', p:'low_fly',
+      pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
+      v:'Perform with both arms simultaneously or one arm at a time.',
+      c:'Set seat back vertical and Functional Training Arms to a low position (holes 4, 5, or 6). Bring handles up and together to chest height, then lower slowly.'},
+    // 4 Core Exercises (PDF Pages 49–52)
+    {id:'bc38', n:'Ab Crunch', m:'Core', s:'2–3 × 12–20', p:'ab_crunch',
+      pm:'Abdominals (stomach)',
+      v:'Vary tempo with a 2-second pause at full abdominal contraction.',
+      c:'Adjust seat lowest and seat back upright. Drape overhead ab strap over shoulders, hold in place, and crunch forward and downward using your abs.'},
+    {id:'bc39', n:'Reverse Crunch (Seated Knee Raise)', m:'Core', s:'2–3 × 12–20', p:'rev_crunch',
+      pm:'Abdominals (stomach)',
+      v:'Perform with bent knees for control or straighter legs for greater lower-ab leverage.',
+      c:'Sit on the seat and grasp the handles or sides of the seat. Extend legs horizontally, then draw knees smoothly toward your chest. Return slowly.'},
+    {id:'bc40', n:'Oblique Twist', m:'Core', s:'2–3 × 12–20', p:'oblique',
+      pm:'Obliques (waist), Abdominals (stomach)',
+      v:'Adjust Functional Training Arm height to change rotational angle across the waist.',
+      c:'Set one Functional Training Arm to its highest position, stand sideways, pull handle to your stomach and hold it stationary while rotating upper torso with locked hips.'},
+    {id:'bc41', n:'Side Bends', m:'Core', s:'2–3 × 12–20', p:'side_bend',
+      pm:'Obliques (waist), Abdominals (stomach)',
+      v:'Perform slow, controlled lateral flexions on both left and right sides.',
+      c:'Set one Functional Training Arm to its lowest position, stand beside it holding handle at your side, lock hips, and bend upper torso to the opposite side.'}
   ],
-  'Chest & Triceps (Wed)': [
-    {id:'ct1', n:'Bench Press', m:'Chest', s:'3×8–10', p:'bench', c:'Retract shoulder blades into bench, lower bar to mid-chest, and drive straight up.'},
-    {id:'ct2', n:'Incline Dumbbell Press', m:'Chest', s:'3×8–12', p:'incline', c:'Set bench to 30°–45° to load upper chest; press dumbbells smoothly without clanking.'},
-    {id:'ct3', n:'Chest Flyes', m:'Chest', s:'3×12–15', p:'fly', c:'Keep a soft elbow bend and sweep arms wide until deep chest stretch, then squeeze together.'},
-    {id:'ct4', n:'Push-Ups', m:'Chest', s:'3×12–20', p:'pushup', c:'Maintain a rigid plank line from head to heels, lowering chest just above the floor.'},
-    {id:'ct5', n:'Overhead Dumbbell Extension', m:'Triceps', s:'3×10–12', p:'triext', c:'Keep elbows pointed upward beside head to stretch and load the triceps long head.'},
-    {id:'ct6', n:'Cable Pushdowns', m:'Triceps', s:'3×12–15', p:'tripush', c:'Lock upper arms to your ribs and press rope/bar down to full elbow extension.'},
-    {id:'ct7', n:'Skull Crushers', m:'Triceps', s:'3×10–12', p:'skull', c:'Lower EZ-bar behind forehead while keeping upper arms angled slightly back.'},
-    {id:'ct8', n:'Dips', m:'Triceps', s:'3×10–15', p:'dips', c:'Keep torso upright to focus on triceps, lowering until elbows reach 90 degrees.'}
+
+  'Wed — Rest + Walk (Recovery)': [
+    {id:'rw1', n:'Brisk Outdoor / Treadmill Walk', m:'Walk & Recovery', s:'40–50 min', p:'walk',
+      pm:'Cardiovascular System, Calves, Glutes, Core',
+      v:'Flat outdoor brisk walk or 4–6% gentle treadmill incline at conversational pace.',
+      c:'Active recovery day after Tuesday Chest & Core: aim for 8,000–10,000 steps to boost blood flow and clear muscle soreness.'},
+    {id:'rw2', n:'Post-Lunch 15-Min Walk', m:'Walk & Recovery', s:'15–20 min', p:'walk',
+      pm:'Metabolic Recovery, Lower Body Circulation',
+      v:'Easy-paced walk right after lunch to aid digestion and blood glucose control.',
+      c:'Keep relaxed shoulders, natural arm swing, and steady nasal breathing.'},
+    {id:'rw3', n:'Chest & Thoracic Mobility Stretch', m:'Walk & Recovery', s:'10–15 min', p:'pec_fly',
+      pm:'Pectorals, Anterior Deltoids, Thoracic Spine',
+      v:'Doorway pec stretch, thoracic extensions, and deep diaphragmatic breathing.',
+      c:'Hold gentle stretches for 30 seconds per side without bouncing to restore upper-body posture.'}
   ],
-  'Legs & Shoulders (Thu)': [
-    {id:'ls1', n:'Barbell Squat', m:'Legs', s:'3×8–10', p:'squat', c:'Brace core, sit hips back and down until thighs are at least parallel, drive through mid-foot.'},
-    {id:'ls2', n:'Romanian Deadlifts', m:'Legs', s:'3×8–10', p:'rdl', c:'Push hips straight back with soft knees until deep hamstring stretch, then squeeze glutes up.'},
-    {id:'ls3', n:'Leg Press', m:'Legs', s:'3×10–12', p:'legpress', c:'Place feet shoulder-width on sled and lower deep without letting lower back lift off pad.'},
-    {id:'ls4', n:'Walking Lunges', m:'Legs', s:'3×10 each', p:'lunge', c:'Take controlled strides, lower back knee gently toward floor, and push through front heel.'},
-    {id:'ls5', n:'Leg Curls', m:'Legs', s:'3×12–15', p:'legcurl', c:'Curl pad smoothly toward glutes and resist the return for 2 full seconds.'},
-    {id:'ls6', n:'Calf Raises', m:'Legs', s:'4×15–20', p:'calf', c:'Pause 1 second in the bottom stretch and rise high onto your big toes.'},
-    {id:'ls7', n:'Dumbbell Lateral Raises', m:'Shoulders', s:'4×12–15', p:'latraise', c:'Lead with elbows up to shoulder height with slight forward lean; avoid shrugging traps.'},
-    {id:'ls8', n:'Overhead Press', m:'Shoulders', s:'3×8–10', p:'ohp', c:'Brace abs and glutes tight, press barbell vertically overhead, and lock out cleanly.'},
-    {id:'ls9', n:'Rear Delt Flyes', m:'Shoulders', s:'3×15', p:'fly', c:'Hinge forward or use reverse pec-deck, sweeping arms wide to target posterior delts.'},
-    {id:'ls10', n:'Face Pulls', m:'Shoulders', s:'3×15', p:'facepull', c:'Pull rope toward forehead while externally rotating thumbs backward for shoulder health.'}
+
+  'Thu — Back & Biceps (11)': [
+    // 7 Back Exercises (PDF Pages 32–38)
+    {id:'bc25', n:'Lat Pull Down', m:'Back', s:'2–3 × 6–12', p:'lat_pull',
+      pm:'Latissimus Dorsi (mid back), Rhomboideus (upper back), Trapezius (upper back), Biceps (front of arm)',
+      v:'Underhand grip, narrow grip, or single-arm pulldown using a single handle.',
+      c:'Adjust seat to lowest position and lock knees under hold-down pads. Grab lat bar with wide overhand grip, keep torso steady, and pull straight down to upper chest.'},
+    {id:'bc26', n:'Low Cable Row', m:'Back', s:'2–3 × 6–12', p:'low_row',
+      pm:'Latissimus Dorsi (mid back), Rhomboideus, Trapezius, Rear Deltoids, Biceps',
+      v:'Underhand grip, wide grip with lat bar, or dual single handles for a narrow neutral grip.',
+      c:'Attach straight bar to low pulley, sit on floor with feet braced on foot plate, keep torso stationary, and pull bar to midsection while squeezing shoulder blades together.'},
+    {id:'bc27', n:'Mid Row', m:'Back', s:'2–3 × 6–12', p:'mid_row',
+      pm:'Latissimus Dorsi (mid back), Rhomboideus, Trapezius, Rear Deltoids, Biceps',
+      v:'Use an underhand grip to increase lower-lat and biceps involvement.',
+      c:'Adjust press arm to furthest rear position, align handles with shoulders, and set seat back outward so handles start at arms’ length. Pull back and squeeze shoulder blades.'},
+    {id:'bc28', n:'One Arm Row', m:'Back', s:'2–3 × 8–12', p:'one_row',
+      pm:'Latissimus Dorsi (mid back), Rhomboideus (upper back), Trapezius (upper back), Biceps',
+      v:'Rotate wrist from pronated to neutral as you pull for full lat contraction.',
+      c:'Set one Functional Training Arm to lowest position. Stand beside machine, hinge at waist supporting yourself on seat pad, and pull single handle to midsection.'},
+    {id:'bc29', n:'Front Lat Pullover', m:'Back', s:'2–3 × 8–12', p:'pullover',
+      pm:'Latissimus Dorsi (mid back), Rhomboideus (upper back), Trapezius (upper back), Biceps',
+      v:'Use an underhand grip on the straight bar for a slightly different lat stretch.',
+      c:'Attach supplied chain and straight bar to high pulley. Keep arms straight and pull bar down in a smooth arc from overhead to thighs. Return slowly.'},
+    {id:'bc30', n:'Seated Cable Mid Row', m:'Back', s:'2–3 × 8–12', p:'seated_row',
+      pm:'Latissimus Dorsi (mid back), Rhomboideus (upper back), Trapezius (upper back), Biceps',
+      v:'Use an underhand grip on the curl/straight bar.',
+      c:'Attach straight bar to Mid Pulley, sit facing machine leaning back slightly, keep upper torso stationary, and pull bar back as far as possible.'},
+    {id:'bc31', n:'Self Stabilizing Mid Row', m:'Back', s:'2–3 × 8–12', p:'self_row',
+      pm:'Latissimus Dorsi (mid back), Rhomboideus, Trapezius, Rear Deltoids, Biceps',
+      v:'Use an underhand grip while standing in an athletic semi-squat stance.',
+      c:'Attach straight bar to mid pulley, stand in front of machine without bench support so core stabilizes your spine, and pull bar straight back.'},
+    // 4 Biceps Exercises (PDF Pages 40–43)
+    {id:'bc32', n:'Cable Arm Curl', m:'Biceps', s:'2–3 × 8–12', p:'cable_curl',
+      pm:'Biceps (front of arm), Brachioradialis (forearms)',
+      v:'Overhand grip, neutral hammer grip, wrist twist, varied arm width, or one arm at a time.',
+      c:'Set seat back upright and Functional Training Arms to lowest position. Sit upright with underhand grip, keep upper arms pinned, and curl handles upward.'},
+    {id:'bc33', n:'Standing Bar Curl', m:'Biceps', s:'2–3 × 6–12', p:'bar_curl',
+      pm:'Biceps (front of arm), Brachioradialis (forearms)',
+      v:'Use an overhand reverse grip for forearm and brachialis emphasis; choose 1:1 low pulley or 0.5:1 functional arm.',
+      c:'Attach supplied chain and straight bar to low pulley. Stand tall with elbows locked at your sides and curl the bar upward using your biceps. Lower slowly.'},
+    {id:'bc34', n:'Overhead Biceps Curl', m:'Biceps', s:'2–3 × 10–15', p:'ov_curl',
+      pm:'Biceps (front of arm), Brachioradialis (forearms)',
+      v:'Hold peak contraction behind head for 1 full second on each rep.',
+      c:'Attach straight bar to high pulley, sit facing machine with knees locked under hold-down pads, keep upper arms stationary, and curl bar behind your head.'},
+    {id:'bc35', n:'Arm Curl From Mid Pulley', m:'Biceps', s:'2–3 × 10–15', p:'mid_curl',
+      pm:'Biceps (front of arm), Brachioradialis (forearms)',
+      v:'Keep elbows elevated at shoulder level for intense bicep peak isolation.',
+      c:'Sit facing the back of the machine using the straight bar attached to the mid pulley, lean back slightly, and curl bar toward your face.'}
   ],
-  'Arms & Abs (Fri)': [
-    {id:'aa1', n:'Barbell Curls', m:'Biceps', s:'3×8–10', p:'bbcurl', c:'Strict standing curls with elbows locked at ribs for heavy bicep overload.'},
-    {id:'aa2', n:'Hammer Curls', m:'Biceps', s:'3×12', p:'hammer', c:'Thumbs-up grip to target brachialis and forearms without wrist strain.'},
-    {id:'aa3', n:'Cable Tricep Pushdowns', m:'Triceps', s:'3×12–15', p:'tripush', c:'Split the rope outward at the bottom and hold peak contraction for 1 second.'},
-    {id:'aa4', n:'Overhead Extension', m:'Triceps', s:'3×10–12', p:'triext', c:'Full stretch overhead followed by smooth lockout to build horseshoe triceps.'},
-    {id:'aa5', n:'Preachers / Concentration Curls', m:'Biceps', s:'3×12', p:'conc', c:'Eliminate shoulder swing completely for pure bicep isolation.'},
-    {id:'aa6', n:'Hanging Leg Raises', m:'Abs', s:'3×12–15', p:'legraise', c:'Curl pelvis upward at the top rather than swinging legs with momentum.'},
-    {id:'aa7', n:'Cable Crunches', m:'Abs', s:'3×12–15', p:'crunch', c:'Kneel below pulley, hold rope beside head, and crunch ribs down toward pelvis.'},
-    {id:'aa8', n:'Plank', m:'Abs', s:'3×45–60s', p:'plank', c:'Brace abs, glutes, and quads tightly; keep hips level with shoulders.'},
-    {id:'aa9', n:'Russian Twists', m:'Abs', s:'3×20 total', p:'crunch', c:'Keep chest lifted, engage core, and rotate torso smoothly side-to-side.'}
+
+  'Fri — Rest + Walk (Recovery)': [
+    {id:'rw4', n:'Evening Outdoor Recovery Walk', m:'Walk & Recovery', s:'40–50 min', p:'walk',
+      pm:'Cardiovascular Endurance, Legs, Lower Back Decompression',
+      v:'Steady outdoor neighborhood/park walk aiming for 8,000–10,000 total daily steps.',
+      c:'Active recovery day after Back & Biceps: keep an easy, rhythmic stride and stay hydrated.'},
+    {id:'rw5', n:'Lat, Bicep & Forearm Mobility', m:'Walk & Recovery', s:'10–15 min', p:'lat_pull',
+      pm:'Latissimus Dorsi, Biceps, Forearm Flexors',
+      v:'Overhead lat stretch, wall bicep stretch, and gentle wrist flexor stretches.',
+      c:'Hold each stretch 25–30 seconds with slow exhales before Saturday’s Shoulders & Triceps session.'}
   ],
-  'Cardio & Walk/Run (Sat)': [
-    {id:'cw1', n:'Treadmill Incline Walk', m:'Cardio', s:'25–35 min', p:'treadmill', c:'Set 8–12% incline at 5.0–5.5 km/h without holding handrails for fat burn.'},
-    {id:'cw2', n:'Outdoor Run', m:'Cardio', s:'20–35 min', p:'run', c:'Maintain relaxed shoulders, steady cadence, and conversational Zone 2–3 breathing.'},
-    {id:'cw3', n:'Cycling', m:'Cardio', s:'25–35 min', p:'cycle', c:'Keep steady 75–90 RPM cadence for low-impact cardiovascular conditioning.'},
-    {id:'cw4', n:'Stairmaster', m:'Cardio', s:'15–25 min', p:'stair', c:'Step with your full foot on each stair and stand tall without leaning on rails.'},
-    {id:'cw5', n:'Rowing Machine', m:'Cardio', s:'15–20 min', p:'cablerow', c:'Push with legs first (60%), lean back (20%), then pull handle to lower ribs (20%).'}
+
+  'Sat — Shoulders & Triceps (15)': [
+    // 11 Shoulder Exercises (PDF Pages 20–30)
+    {id:'bc14', n:'Shoulder Press', m:'Shoulders', s:'2–3 × 6–12', p:'sh_press',
+      pm:'Deltoids (shoulder), Triceps (back of arm)',
+      v:'Adjust seat back angle across SHOULDER holes to match your natural overhead pressing path.',
+      c:'Adjust seat back and Press Arm to SHOULDER holes with handles at shoulder height. Sit back so seat forces a slight forward lean, press overhead without locking elbows.'},
+    {id:'bc15', n:'Cable Shoulder Press', m:'Shoulders', s:'2–3 × 6–12', p:'cable_sh',
+      pm:'Deltoids (shoulder), Triceps (back of arm)',
+      v:'Neutral grip, karate-punch wrist twist, varied Functional Training Arm width, or single-arm press.',
+      c:'Set seat back upright and Functional Training Arms vertical with handles at shoulder level. Grab overhand and press smoothly overhead. Lower slowly.'},
+    {id:'bc16', n:'Converging Shoulder Press', m:'Shoulders', s:'2–3 × 6–12', p:'conv_sh',
+      pm:'Deltoids (shoulder), Triceps (back of arm)',
+      v:'Neutral grip, wrist twist, or varied Functional Training Arm width.',
+      c:'Set seat back upright and Functional Training Arms vertical. Press cable handles overhead while bringing your arms together at the top. Lower slowly.'},
+    {id:'bc17', n:'Cable Lateral Raise', m:'Shoulders', s:'2–3 × 10–15', p:'lat_raise',
+      pm:'Deltoids (shoulder)',
+      v:'Use an underhand grip or perform one arm at a time for strict lateral-delt isolation.',
+      c:'Set Functional Training Arms low, about shoulder width apart. Sit upright with neutral grip and raise straight arms outward and upward to shoulder level.'},
+    {id:'bc18', n:'Cable Front Raise', m:'Shoulders', s:'2–3 × 10–15', p:'front_raise',
+      pm:'Deltoids (shoulder)',
+      v:'Use an underhand grip, neutral grip, or alternate one arm at a time.',
+      c:'Set Functional Training Arms low, shoulder width apart. Sit upright with overhand grip and raise straight arms forward and upward to shoulder height.'},
+    {id:'bc19', n:'Standing Cable Lateral Raise', m:'Shoulders', s:'2–3 × 10–15', p:'st_lat',
+      pm:'Deltoids (shoulder)',
+      v:'Stand with cable passing either in front of or behind your body for constant tension.',
+      c:'Set one Functional Training Arm to a low position, stand beside it holding handle overhand, keep arm straight, and raise hand outward and upward.'},
+    {id:'bc20', n:'Standing Front Raise', m:'Shoulders', s:'2–3 × 10–15', p:'st_front',
+      pm:'Deltoids (shoulder)',
+      v:'Perform with straight bar attached via supplied chain to low pulley.',
+      c:'Attach chain and straight bar to low pulley. Stand facing away straddling the chain, keep arms straight, and raise bar forward to chest height.'},
+    {id:'bc21', n:'Upright Row', m:'Shoulders', s:'2–3 × 8–12', p:'upright_row',
+      pm:'Deltoids (shoulder), Trapezius (upper back)',
+      v:'Adjust grip width slightly wider to emphasize lateral deltoids over upper traps.',
+      c:'Attach supplied chain and straight bar to low pulley. Stand facing machine close to pulley and pull straight bar upward to shoulder level, leading with elbows.'},
+    {id:'bc22', n:'Shrugs', m:'Shoulders', s:'2–3 × 10–15', p:'shrugs',
+      pm:'Trapezius (upper back), Deltoids (shoulder)',
+      v:'Pause for 1–2 seconds at the top of each shrug without rolling shoulders.',
+      c:'Attach straight bar to low pulley, stand on foot plate holding bar at arms’ length, and shrug shoulders straight upward and slightly rearward.'},
+    {id:'bc23', n:'External Rotator', m:'Shoulders', s:'2–3 × 12–20', p:'rotator',
+      pm:'Rear Deltoids (shoulder), Rotator Cuff',
+      v:'Place a rolled-up towel under your upper arm for extra shoulder joint comfort.',
+      c:'Stand beside machine with Functional Training Arm at elbow height. Grasp handle with outside arm in neutral grip and rotate forearm outward like an opening door.'},
+    {id:'bc24', n:'Internal Rotator', m:'Shoulders', s:'2–3 × 12–20', p:'rotator',
+      pm:'Deltoids (shoulder), Rotator Cuff',
+      v:'Use a rolled towel between elbow and ribs to isolate subscapularis rotation.',
+      c:'Stand beside machine with Functional Training Arm at elbow height. Grasp handle with inside arm in neutral grip and rotate forearm inward across midsection.'},
+    // 4 Triceps Exercises (PDF Pages 44–47)
+    {id:'bc36', n:'Triceps Pushdown', m:'Triceps', s:'2–3 × 8–12', p:'tri_push',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use an underhand grip or perform one arm at a time with a single handle.',
+      c:'Attach supplied chain and straight bar to high pulley. Stand facing machine, lock elbows at your sides, and push bar downward through full range of motion.'},
+    {id:'bc37', n:'Triceps Extension', m:'Triceps', s:'2–3 × 8–12', p:'tri_ext',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use an underhand grip or single handle one arm at a time.',
+      c:'Attach straight bar to mid pulley, sit upright with overhand grip, lock upper arms horizontal, and extend forearms forward at the elbow.'},
+    {id:'bc42', n:'Triceps Extension From High Pulley', m:'Triceps', s:'2–3 × 8–12', p:'tri_high',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use an underhand grip or perform one arm at a time using a single handle.',
+      c:'Attach straight bar to high pulley, sit leaning slightly forward, hold upper arms locked horizontally, and extend lower arms forward at the elbow.'},
+    {id:'bc43', n:'Triceps Kickback', m:'Triceps', s:'2–3 × 10–15', p:'tri_kick',
+      pm:'Triceps (back of arm), Brachioradialis (forearms)',
+      v:'Use a neutral, underhand, or overhand grip on the single handle.',
+      c:'Set one Functional Training Arm low with single handle, bend at waist near horizontal, lock upper arm at your side, and extend forearm backward.'}
+  ],
+
+  'Sun — Legs & Functional (11)': [
+    // 8 Leg Exercises (PDF Pages 54–61)
+    {id:'bc44', n:'Leg Extension', m:'Legs', s:'2–3 × 10–15', p:'leg_ext',
+      pm:'Quadriceps (front of upper leg)',
+      v:'Perform bilaterally or one leg at a time to correct strength imbalances.',
+      c:'Align knees with the pivot point on the leg extension lever arm, hook ankles behind lower roller pads, and extend legs smoothly to horizontal.'},
+    {id:'bc45', n:'Standing Leg Curl', m:'Legs', s:'2–3 × 10–15', p:'st_curl',
+      pm:'Hamstrings (back of upper legs), Gastrocnemius (rear of calf)',
+      v:'Point your toe to isolate hamstrings, or flex your ankle to involve the calf muscle.',
+      c:'Stand facing machine with connected roller pads above knee and ankle behind lower roller. Bend one knee backward and upward as far as possible.'},
+    {id:'bc46', n:'Seated Leg Curl', m:'Legs', s:'2–3 × 10–15', p:'seat_curl',
+      pm:'Hamstrings (back of upper legs), Gastrocnemius (rear of calf)',
+      v:'Point toes for pure hamstring isolation or dorsiflex ankles to recruit calves.',
+      c:'Sit with ankles atop lower roller pad and middle roller pads snug against shins. Bend knees to push roller pads down and back toward the machine.'},
+    {id:'bc47', n:'Leg Press', m:'Legs', s:'2–3 × 8–12', p:'leg_press',
+      pm:'Entire leg: Quadriceps, Hamstrings, Gluteals, Gastrocnemius, Soleus',
+      v:'Adjust foot placement height on foot plates to emphasize quads or glutes/hamstrings.',
+      c:'Set seat back comfortably close without forcing knees outward. Place feet squarely on foot plates and press outward without locking knees.'},
+    {id:'bc48', n:'Calf Raise', m:'Legs', s:'2–3 × 12–20', p:'calf_raise',
+      pm:'Gastrocnemius (rear of calf), Soleus (lower part of calf)',
+      v:'Angle toes outward to emphasize inner calves, or inward to emphasize outer calves.',
+      c:'With legs nearly extended (knees soft, not locked) and balls of feet aligned with foot-plate pivot, push outward by flexing at the ankles.'},
+    {id:'bc49', n:'Hip Adduction', m:'Legs', s:'2–3 × 12–15', p:'hip_add',
+      pm:'Adductors (inside of upper thigh)',
+      v:'Use the Functional Training Arm at lowest setting for a smoother 0.5:1 weight ratio.',
+      c:'Stand sideways next to machine with ankle strap on your back leg. Hold frame for support and pull leg smoothly toward and across your support leg.'},
+    {id:'bc50', n:'Hip Abduction', m:'Legs', s:'2–3 × 12–15', p:'hip_abd',
+      pm:'Abductors (outside of upper thigh)',
+      v:'Use the low Functional Training Arm for 0.5:1 resistance control.',
+      c:'Stand sideways next to machine with ankle strap on your front leg. Hold frame for support and sweep leg outward away from your body.'},
+    {id:'bc51', n:'Glute Kick', m:'Legs', s:'2–3 × 12–15', p:'glute_kick',
+      pm:'Gluteus Maximus (butt), Hamstrings (back of upper legs)',
+      v:'Keep pelvis tilted slightly forward and pause 1 second at peak glute contraction.',
+      c:'Stand facing machine with ankle strap on one leg, hold seat back or press arm for support, and extend hip backward smoothly.'},
+    // 3 Sports Specific / Functional Exercises (PDF Pages 63–65)
+    {id:'bc52', n:'Golf Swing', m:'Functional', s:'2–3 × 10–15', p:'golf',
+      pm:'Core Rotators, Obliques, Shoulders, Lats, Hips',
+      v:'Position Functional Training Arm at low, mid, or high heights to train different swing planes.',
+      c:'Attach single handle or short bar to one Functional Training Arm, assume golf stance beside machine, and rotate through a controlled swing path.'},
+    {id:'bc53', n:'Tennis Swing', m:'Functional', s:'2–3 × 10–15', p:'tennis',
+      pm:'Core Rotators, Deltoids, Pectorals, Upper Back, Forearms',
+      v:'Train both forehand and backhand stances at varied Functional Training Arm heights.',
+      c:'Attach single handle or short bar to one Functional Training Arm, assume tennis stance, and swing smoothly with controlled deceleration.'},
+    {id:'bc54', n:'Baseball Pitch', m:'Functional', s:'2–3 × 10–15', p:'baseball',
+      pm:'Shoulder Rotators, Chest, Core, Lats, Triceps',
+      v:'Attach single handle to high pulley to emphasize the downward follow-through motion.',
+      c:'Attach single handle to mid pulley, stand in front of machine, and drive through a controlled throwing motion while maintaining balance.'}
+  ],
+
+  'Mon — Full Rest + Walk & Prep': [
+    {id:'rw6', n:'Easy Recovery Walk (8k–10k Steps)', m:'Walk & Recovery', s:'45–60 min', p:'walk',
+      pm:'Active Recovery, Cardiovascular Health, Joint Mobility',
+      v:'Split into two 25-minute easy walks (morning + evening) on your Veg nutrition day.',
+      c:'Full rest from lifting after Sunday Legs & Functional: keep steps high, hydrate (12 glasses), and prep meals for Tuesday Chest & Core.'},
+    {id:'rw7', n:'Lower Body & Hip Mobility Flow', m:'Walk & Recovery', s:'15 min', p:'leg_ext',
+      pm:'Quadriceps, Hamstrings, Hip Flexors, Calves',
+      v:'Gentle quad stretch, seated hamstring stretch, hip-flexor lunge hold, and calf stretch.',
+      c:'Restore full lower-body range of motion after Sunday’s leg training.'}
   ]
 };
 
 var DAYS = Object.keys(LIB);
-var dm = {2: 0, 3: 1, 4: 2, 5: 3, 6: 4};
+// Map JS Date.getDay() (0=Sun..6=Sat) to index in DAYS array
+var dm = {2: 0, 3: 1, 4: 2, 5: 3, 6: 4, 0: 5, 1: 6};
+
+function allBodycraftExercises() {
+  var out = [];
+  DAYS.forEach(function(dayName) {
+    LIB[dayName].forEach(function(item) {
+      if (item.id.indexOf('bc') === 0) out.push(item);
+    });
+  });
+  return out;
+}
 
 function findEx(idOrName) {
   for (var d in LIB) {
@@ -1389,14 +1601,16 @@ function findEx(idOrName) {
       if (arr[j].id === idOrName || arr[j].n === idOrName) return arr[j];
     }
   }
-  return {id: idOrName, n: idOrName, m: 'Custom', s: '3×10', p: 'default', c: 'Focus on controlled tempo and full range of motion.'};
+  return {
+    id: idOrName, n: idOrName, m: 'Custom', s: '2–3 × 6–12', p: 'default',
+    pm: 'Target Muscle Group', v: 'Adjust grip width or tempo.',
+    c: 'Focus on controlled tempo and full range of motion.'
+  };
 }
 
 function getSel(dayName) {
   var byDate = S.sel[date] || (S.sel[date] = {});
-  if (!byDate[dayName]) {
-    byDate[dayName] = [];
-  }
+  if (!byDate[dayName]) byDate[dayName] = [];
   return byDate[dayName];
 }
 
@@ -1406,10 +1620,10 @@ function togEx(dayIdx, exId) {
   var idx = arr.indexOf(exId);
   if (idx >= 0) {
     arr.splice(idx, 1);
-    toast('Removed from today’s workout');
+    toast('Removed from today’s plan');
   } else {
     arr.push(exId);
-    toast('Selected for today’s workout ✓');
+    toast('Selected for today ✓');
   }
   save();
   show();
@@ -1450,9 +1664,11 @@ function addCustomEx(dayIdx) {
     id: id,
     n: name,
     m: mus ? mus.value : 'Custom',
-    s: '3×10–12',
+    s: '2–3 × 6–12',
     p: 'default',
-    c: 'Custom exercise added to your library.'
+    pm: mus ? mus.value : 'Custom target',
+    v: 'Adjust grip width, cable height, or tempo.',
+    c: 'Custom exercise added to your BODYCRAFT library.'
   };
   (S.customEx[dayName] = S.customEx[dayName] || []).push(item);
   getSel(dayName).push(id);
@@ -1461,7 +1677,7 @@ function addCustomEx(dayIdx) {
   toast('Added & selected ' + name);
 }
 
-// Interactive Animated Form Guide Controller (Play/Pause, Speed, Phase Scrubbing & Synced Cues)
+// Interactive Animated Form Guide Controller (Play/Pause, Speed, Phase Scrubbing & BODYCRAFT Details)
 var GA = {raf: null, playing: true, speed: 1, t: 0, last: 0, ex: null};
 
 function stopGuideAnim() {
@@ -1473,31 +1689,30 @@ function stopGuideAnim() {
 
 function guideAvoidTip(m) {
   var k = String(m || '').toLowerCase();
-  if (k.indexOf('back') >= 0) return 'Rounding lower back or yanking weight with body momentum.';
-  if (k.indexOf('bicep') >= 0) return 'Swinging elbows forward or rocking torso on the lift.';
-  if (k.indexOf('chest') >= 0) return 'Flaring elbows out 90° or bouncing bar off your chest.';
-  if (k.indexOf('tricep') >= 0) return 'Letting elbows flare wide instead of staying locked.';
-  if (k.indexOf('leg') >= 0) return 'Knees caving inward or heels lifting off the floor.';
-  if (k.indexOf('shoulder') >= 0) return 'Shrugging traps upward or arching lower back.';
-  if (k.indexOf('abs') >= 0) return 'Pulling on your neck or swinging legs with momentum.';
-  if (k.indexOf('cardio') >= 0) return 'Slouching posture or gripping treadmill rails tightly.';
+  if (k.indexOf('chest') >= 0) return 'Setting handles too far behind chest (shoulder strain) or locking elbows violently.';
+  if (k.indexOf('back') >= 0) return 'Swinging upper torso or jerking weight with momentum instead of squeezing shoulder blades.';
+  if (k.indexOf('bicep') >= 0) return 'Moving elbows forward or letting the weight stack top out without chain.';
+  if (k.indexOf('tricep') >= 0) return 'Flaring elbows outward instead of keeping upper arms locked.';
+  if (k.indexOf('leg') >= 0) return 'Locking out knees at full extension or letting lower back lift off pad.';
+  if (k.indexOf('shoulder') >= 0) return 'Locking elbows overhead or shrugging traps during lateral/front raises.';
+  if (k.indexOf('core') >= 0) return 'Twisting or bending hips instead of isolating abdominal flexion/rotation.';
+  if (k.indexOf('functional') >= 0) return 'Swinging out of control without core stability.';
   return 'Rushing reps with partial range of motion.';
 }
 
 function guidePhaseInfo(cycle) {
-  // cycle in [0, 1): 0.00-0.22 Start/Stretch, 0.22-0.55 Concentric, 0.55-0.75 Peak Contraction, 0.75-1.00 Eccentric Return
   if (cycle < 0.22) {
-    return {p: 0.04, step: 0, label: 'Start / Full Stretch', cls: ''};
+    return {p: 0.04, step: 0, label: '1. Start / Setup Stretch', cls: ''};
   } else if (cycle < 0.55) {
     var u = (cycle - 0.22) / 0.33;
     var ease = u * u * (3 - 2 * u);
-    return {p: 0.04 + 0.96 * ease, step: 1, label: 'Concentric / Pull or Push', cls: ''};
+    return {p: 0.04 + 0.96 * ease, step: 1, label: '2. Concentric / Execution', cls: ''};
   } else if (cycle < 0.75) {
-    return {p: 1.0, step: 2, label: 'Peak Contraction (Squeeze)', cls: 'peak'};
+    return {p: 1.0, step: 2, label: '3. Peak Contraction (Hold)', cls: 'peak'};
   } else {
     var d = (cycle - 0.75) / 0.25;
     var easeOut = d * d * (3 - 2 * d);
-    return {p: 1.0 - 0.96 * easeOut, step: 3, label: 'Eccentric / Slow Return', cls: 'ecc'};
+    return {p: 1.0 - 0.96 * easeOut, step: 3, label: '4. Controlled Eccentric Return', cls: 'ecc'};
   }
 }
 
@@ -1522,7 +1737,6 @@ function guideLoop(now) {
   if (!GA.last) GA.last = now;
   var dt = (now - GA.last) / 1000;
   GA.last = now;
-  // 3.6 seconds per full repetition at 1x speed
   GA.t = (GA.t + (dt * GA.speed) / 3.6) % 1;
   renderGuideFrame();
   GA.raf = requestAnimationFrame(guideLoop);
@@ -1571,7 +1785,7 @@ function openFormGuide(exId) {
   m.innerHTML =
     '<div class="bx">' +
       '<div class="guide-visual">' +
-        '<div id="gv_badge" class="phase-badge">Start / Full Stretch</div>' +
+        '<div id="gv_badge" class="phase-badge">1. Start / Setup Stretch</div>' +
         '<div id="gv_svg" style="width:100%;height:100%">' + gymScene(ex.p, 0.05) + '</div>' +
       '</div>' +
       '<div class="anim-bar">' +
@@ -1581,20 +1795,25 @@ function openFormGuide(exId) {
         '<button id="g_sp_1_5" class="anim-btn" onclick="setGuideSpeed(1.5)">1.5× Tempo</button>' +
       '</div>' +
       '<div class="anim-bar">' +
-        '<button class="anim-btn" onclick="scrubGuidePhase(0.08)">Start Position</button>' +
+        '<button class="anim-btn" onclick="scrubGuidePhase(0.08)">Start</button>' +
         '<button class="anim-btn" onclick="scrubGuidePhase(0.38)">Mid-Rep</button>' +
         '<button class="anim-btn" onclick="scrubGuidePhase(0.64)">Peak Contraction</button>' +
       '</div>' +
-      '<div style="margin-bottom:6px"><span class="gym-pill ' + pillClass(ex.m) + '">' + esc(ex.m) + '</span> <span class="mu" style="font-weight:600">Target: ' + esc(ex.s) + '</span></div>' +
+      '<div style="margin-bottom:4px"><span class="gym-pill ' + pillClass(ex.m) + '">' + esc(ex.m) + '</span> <span class="mu" style="font-weight:600">BODYCRAFT Guide · ' + esc(ex.s) + '</span></div>' +
       '<h2 style="font-size:19px;margin:2px 0 8px">' + esc(ex.n) + '</h2>' +
+      '<div class="pdf-meta">' +
+        '<div><b>Primary Muscles Worked:</b> ' + esc(ex.pm || ex.m) + '</div>' +
+        '<div style="margin-top:4px"><b>Variations:</b> ' + esc(ex.v || 'Vary grip or single-arm execution.') + '</div>' +
+        '<div style="margin-top:4px" class="mu"><b>Guidelines:</b> Muscle building: 6–12 reps (2–3 sets) · Endurance: 12–20 reps (2–3 sets).</div>' +
+      '</div>' +
       '<div class="cue-steps">' +
-        '<div id="gstep_0" class="cue-step active"><b>1. Start &amp; Posture:</b> Brace core, set shoulder blades, and begin from a clean stretch.</div>' +
+        '<div id="gstep_0" class="cue-step active"><b>1. Machine Setup &amp; Start:</b> Align seat and pulley height for a comfortable, strain-free starting stretch.</div>' +
         '<div id="gstep_1" class="cue-step"><b>2. Execution Path:</b> ' + esc(ex.c) + '</div>' +
-        '<div id="gstep_2" class="cue-step"><b>3. Peak Contraction:</b> Pause 1 second and squeeze the target ' + esc(ex.m) + ' muscle hard.</div>' +
-        '<div id="gstep_3" class="cue-step"><b>4. Controlled Return:</b> Lower weight slowly over 2 seconds without losing tension.</div>' +
+        '<div id="gstep_2" class="cue-step"><b>3. Peak Contraction:</b> Squeeze ' + esc(ex.m) + ' hard without locking joints out.</div>' +
+        '<div id="gstep_3" class="cue-step"><b>4. Return Slowly:</b> Control the weight stack smoothly back to the starting position.</div>' +
       '</div>' +
       '<div class="do-avoid">' +
-        '<div class="do-box"><b style="color:#17a566">✓ Do:</b><br>Control the 2-sec lowering phase and keep full range of motion.</div>' +
+        '<div class="do-box"><b style="color:#17a566">✓ Do:</b><br>Return slowly under control and maintain upright posture.</div>' +
         '<div class="avoid-box"><b style="color:#e0592a">✕ Avoid:</b><br>' + esc(guideAvoidTip(ex.m)) + '</div>' +
       '</div>' +
       '<button class="b w" onclick="cm()">Got it ✓</button>' +
@@ -1623,42 +1842,51 @@ function setLift(exId, f, v) {
 function workout() {
   if (wday === null) wday = dm[dow()] !== undefined ? dm[dow()] : 0;
   var dayName = DAYS[wday];
-  var isCardio = wday === 4;
-  var baseList = LIB[dayName].concat((S.customEx || {})[dayName] || []);
+  var isWalkDay = (wday === 1 || wday === 3 || wday === 6);
+  var dayList = LIB[dayName].concat((S.customEx || {})[dayName] || []);
+  var baseList = wall ? allBodycraftExercises() : dayList;
   var selIds = getSel(dayName);
 
   var muscles = ['All'];
   baseList.forEach(function(item) { if (muscles.indexOf(item.m) < 0) muscles.push(item.m); });
   if (muscles.indexOf(wfilt) < 0) wfilt = 'All';
 
-  var s = '<div class="hero"><h1>🏋️ Workout builder &amp; log</h1>' +
-    '<div class="s">Not fixed: browse gym visual cards below and tap <b>+ Select for Today</b> for the exercises you will do.</div></div>';
+  var q = wsearch.toLowerCase().trim();
+  var filteredList = baseList.filter(function(ex) {
+    var mOk = wfilt === 'All' || ex.m === wfilt;
+    var qOk = !q || ex.n.toLowerCase().indexOf(q) >= 0 || ex.m.toLowerCase().indexOf(q) >= 0 || (ex.pm && ex.pm.toLowerCase().indexOf(q) >= 0);
+    return mOk && qOk;
+  });
+
+  var s = '<div class="hero"><h1>🏋️ BODYCRAFT 52-Exercise Builder</h1>' +
+    '<div class="s">Starts Tue with Chest &amp; Core + alternating Rest &amp; Walk days. Tap <b>+ Select for Today</b> on any exercise you want to do.</div></div>';
 
   // Day Selector & Date Bar
   s += '<div class="card"><div class="row" style="margin-top:0">' +
-    '<select onchange="wday=+this.value;wfilt=\'All\';show()">';
+    '<select onchange="wday=+this.value;wfilt=\'All\';wall=false;show()">';
   DAYS.forEach(function(d, i) {
     s += '<option value="' + i + '"' + (i === wday ? ' selected' : '') + '>' + d + '</option>';
   });
   s += '</select><input type="date" value="' + date + '" onchange="setDate(this.value)"></div>';
 
-  // Section 1: Today's Selected Workout
-  s += '<div class="row" style="margin-top:12px"><h2 style="margin:0">✅ Today’s Selected Workout (' + selIds.length + ')</h2>' +
+  // Section 1: Today's Selected Exercises
+  s += '<div class="row" style="margin-top:12px"><h2 style="margin:0">✅ Today’s Selected Plan (' + selIds.length + ')</h2>' +
     (selIds.length ? '<button class="cue-btn" onclick="clearSel(' + wday + ')">Clear all</button>' : '') + '</div>';
 
   if (!selIds.length) {
     s += '<div class="mu" style="padding:12px;background:var(--bg);border-radius:12px;border:1px dashed var(--bd)">' +
-      'No exercises selected yet for <b>' + esc(dayName) + '</b>. Tap <b>+ Select for Today</b> on any gym card below to build your session.' +
+      'Nothing fixed! Choose any exercises you want for <b>' + esc(dayName) + '</b> by tapping <b>+ Select for Today</b> on the cards below.' +
     '</div>';
   } else {
     selIds.forEach(function(id, pos) {
       var ex = findEx(id);
       var c = (S.lifts[date] || {})[id] || (S.lifts[date] || {})[ex.n] || {};
       var p = lastLift(id);
+      var unitWalk = ex.m === 'Walk & Recovery';
       s += '<div class="active-ex">' +
         '<div class="active-ex-hd">' +
           '<div class="active-ex-left">' +
-            '<div class="active-thumb" onclick="openFormGuide(\'' + esc(ex.id) + '\')" title="Tap for enlarged form guide">' + gymScene(ex.p) + '</div>' +
+            '<div class="active-thumb" onclick="openFormGuide(\'' + esc(ex.id) + '\')" title="Tap for animated form guide">' + gymScene(ex.p) + '</div>' +
             '<div><b>' + esc(ex.n) + '</b><div style="margin-top:3px"><span class="gym-pill ' + pillClass(ex.m) + '">' + esc(ex.m) + '</span> <span class="mu">' + esc(ex.s) + '</span></div></div>' +
           '</div>' +
           '<div class="active-ex-actions">' +
@@ -1670,18 +1898,23 @@ function workout() {
         '<div class="active-ex-inputs">' +
           '<span>' +
             '<input type="number" placeholder="Sets" value="' + esc(c.s ?? '') + '" onchange="setLift(\'' + esc(ex.id) + '\',\'s\',this.value)"> sets · ' +
-            '<input type="number" step="0.5" placeholder="' + (isCardio ? 'km/lvl' : 'kg') + '" value="' + esc(c.w ?? '') + '" onchange="setLift(\'' + esc(ex.id) + '\',\'w\',this.value)"> ' + (isCardio ? 'lvl ×' : 'kg ×') + ' ' +
-            '<input type="number" placeholder="' + (isCardio ? 'mins' : 'reps') + '" value="' + esc(c.r ?? '') + '" onchange="setLift(\'' + esc(ex.id) + '\',\'r\',this.value)">' + (isCardio ? ' min' : '') +
+            '<input type="number" step="0.5" placeholder="' + (unitWalk ? 'km' : 'kg') + '" value="' + esc(c.w ?? '') + '" onchange="setLift(\'' + esc(ex.id) + '\',\'w\',this.value)"> ' + (unitWalk ? 'km ×' : 'kg ×') + ' ' +
+            '<input type="number" placeholder="' + (unitWalk ? 'mins' : 'reps') + '" value="' + esc(c.r ?? '') + '" onchange="setLift(\'' + esc(ex.id) + '\',\'r\',this.value)">' + (unitWalk ? ' min' : '') +
           '</span>' +
-          '<span class="mu">' + (p ? 'last: ' + (p.w || '–') + (isCardio ? ' lvl × ' : ' kg × ') + (p.r || '–') + (isCardio ? ' min' : '') : 'no history') + '</span>' +
+          '<span class="mu">' + (p ? 'last: ' + (p.w || '–') + (unitWalk ? ' km × ' : ' kg × ') + (p.r || '–') + (unitWalk ? ' min' : '') : 'no history') + '</span>' +
         '</div>' +
       '</div>';
     });
   }
 
-  // Section 2: Visual Gym Exercise Library with Filter Pills
-  s += '<h2 style="margin:18px 0 4px">📚 ' + esc(dayName) + ' — Exercise Library (' + baseList.length + ')</h2>' +
-    '<div class="mu">Tap any gym card image to view step-by-step form cues, or toggle <b>+ Select for Today</b>.</div>';
+  // Section 2: BODYCRAFT Exercise Library Browser (Day-Specific or All 52 Exercises)
+  s += '<div class="row" style="margin:18px 0 4px">' +
+    '<h2 style="margin:0">📚 ' + (wall ? 'All 52 BODYCRAFT Exercises' : esc(dayName)) + ' (' + filteredList.length + ')</h2>' +
+    '<button class="cue-btn" onclick="wall=!wall;wfilt=\'All\';show()">' + (wall ? 'Show Day Only' : 'Browse All 52 PDF Exercises') + '</button>' +
+  '</div>' +
+  '<div class="mu">Tap any card image or <b>Animated Guide</b> to watch the movement phase-by-phase with PDF setup &amp; variations.</div>' +
+  '<div class="row"><input style="flex:1;min-width:160px" placeholder="Search exercise or muscle (e.g. Converging, Fly, Rotator, Curl)..." value="' + esc(wsearch) + '" oninput="wsearch=this.value;show()">' +
+  (wsearch ? '<button class="cue-btn" onclick="wsearch=\'\';show()">Clear</button>' : '') + '</div>';
 
   s += '<div class="pill-bar">';
   muscles.forEach(function(m) {
@@ -1689,10 +1922,10 @@ function workout() {
   });
   s += '</div><div class="ex-lib-grid">';
 
-  baseList.filter(function(ex) { return wfilt === 'All' || ex.m === wfilt; }).forEach(function(ex) {
+  filteredList.forEach(function(ex) {
     var isSel = selIds.indexOf(ex.id) >= 0;
     s += '<div class="ex-card' + (isSel ? ' sel' : '') + '">' +
-      '<div class="ex-visual" onclick="openFormGuide(\'' + esc(ex.id) + '\')" title="Tap for form guide">' +
+      '<div class="ex-visual" onclick="openFormGuide(\'' + esc(ex.id) + '\')" title="Tap for animated form guide">' +
         gymScene(ex.p) +
         '<div class="ex-visual-overlay">' +
           '<div class="ex-visual-badges">' +
@@ -1703,10 +1936,13 @@ function workout() {
         '</div>' +
       '</div>' +
       '<div class="ex-body">' +
-        '<div class="ex-cue-sm">' + esc(ex.c) + '</div>' +
+        '<div>' +
+          '<div class="ex-muscles">🎯 ' + esc(ex.pm || ex.m) + '</div>' +
+          '<div class="ex-cue-sm">' + esc(ex.c) + '</div>' +
+        '</div>' +
         '<div class="ex-btns">' +
           '<button class="sel-btn' + (isSel ? ' on' : '') + '" onclick="togEx(' + wday + ',\'' + esc(ex.id) + '\')">' + (isSel ? '✓ Selected' : '+ Select for Today') + '</button>' +
-          '<button class="cue-btn" onclick="openFormGuide(\'' + esc(ex.id) + '\')">Form Guide</button>' +
+          '<button class="cue-btn" onclick="openFormGuide(\'' + esc(ex.id) + '\')">▶ Animated Guide</button>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -1715,7 +1951,7 @@ function workout() {
 
   // Custom Exercise Adder
   s += '<details style="margin-top:14px"><summary class="mu" style="cursor:pointer;font-weight:600">+ Add a custom exercise to ' + esc(dayName) + '</summary>' +
-    '<div class="row"><input id="cex_n" placeholder="Exercise name (e.g. Cable Pullover)" style="flex:1;min-width:140px">' +
+    '<div class="row"><input id="cex_n" placeholder="Exercise name" style="flex:1;min-width:140px">' +
     '<select id="cex_m">';
   muscles.filter(function(m) { return m !== 'All'; }).forEach(function(m) {
     s += '<option value="' + esc(m) + '">' + esc(m) + '</option>';
@@ -1724,7 +1960,8 @@ function workout() {
     '<button class="b" onclick="addCustomEx(' + wday + ')">Add &amp; Select Exercise</button></details>';
 
   s += '</div>' + wkTable() +
-    '<button class="b w" onclick="L().workout=true;save();toast(\'🔥 Workout done!\');tab=\'today\';show()">Mark workout done ✓</button>';
+    '<button class="b w" onclick="L().workout=true;save();toast(\'🔥 Session completed!\');tab=\'today\';show()">' +
+    (isWalkDay ? 'Mark Rest + Walk done ✓' : 'Mark workout done ✓') + '</button>';
   return s;
 }
 
@@ -1769,7 +2006,7 @@ function an() {
   var cs = cl ? Math.max(0, 100 - Math.abs(cl - T.cal) / T.cal * 250) : 0;
 
   var M = [
-    ['🏋️ Workouts', wk + ' / 5', pct(wk, 5)],
+    ['🏋️ Sessions', wk + ' / 7', pct(wk, 7)],
     ['🥩 Protein', pc + ' g', pct(pc, T.protein)],
     ['🔥 Calories', cl + ' kcal', Math.round(cs)],
     ['💧 Water', wa + ' glasses', pct(wa, T.water)],
@@ -1784,10 +2021,10 @@ function an() {
   if (pc >= 120) I.push('✅ Protein is on track (' + pc + ' g average).');
   if (cl > T.cal * 1.12) I.push('🔥 Calories are above target (' + cl + ' vs ' + T.cal + '). Trim sugary drinks and fried snacks.');
   if (cl && cl < T.cal * 0.85) I.push('⚠️ Calories are low (' + cl + '). Muscle growth needs fuel. Eat a bit more.');
-  if (wk < 4) I.push('🏋️ ' + wk + ' of 5 weekly sessions done so far. Stay consistent!');
+  if (wk < 4) I.push('🏋️ ' + wk + ' sessions completed in the last 7 days. Stay consistent with your lifting + walk split!');
   if (sl && sl < 7) I.push('😴 Sleep averages ' + sl + ' h. Aim for 7–8 for recovery.');
   if (wa && wa < 9) I.push('💧 Water is low. Try 12 glasses (3 L).');
-  if (st && st < 7000) I.push('👟 Steps are low. Add a walk after lunch.');
+  if (st && st < 7000) I.push('👟 Steps are low. Use Wed, Fri & Mon Rest + Walk days to hit 8k–10k steps.');
 
   var wt = S.body.filter(function(b) { return b.wt; }), wz = S.body.filter(function(b) { return b.waist; }), bd = '';
   if (wt.length > 1) {
@@ -1821,14 +2058,14 @@ function an() {
     '<div class="mu">Green = target reached. Dashed line = target.</div></div>';
 
   var d28 = rng(28);
-  s += '<div class="card"><h2>📆 Last 4 weeks</h2><table><tr><th>Week</th><th>kcal</th><th>Protein</th><th>Gym</th><th>kg</th></tr>';
+  s += '<div class="card"><h2>📆 Last 4 weeks</h2><table><tr><th>Week</th><th>kcal</th><th>Protein</th><th>Sessions</th><th>kg</th></tr>';
   for (var i = 0; i < 4; i++) {
     var ws = d28.slice(i * 7, i * 7 + 7);
     var bw = S.body.filter(function(b) { return b.wt && b.d >= ws[0] && b.d <= ws[6]; }).pop();
     s += '<tr><td>' + (i === 3 ? 'This week' : '−' + (3 - i) + ' wk') + '</td>' +
       '<td>' + (av(col(ws, 'cal')) || '–') + '</td>' +
       '<td>' + (av(col(ws, 'protein')) || '–') + '</td>' +
-      '<td>' + ws.filter(function(d) { return (S.log[d] || {}).workout; }).length + '/5</td>' +
+      '<td>' + ws.filter(function(d) { return (S.log[d] || {}).workout; }).length + '/7</td>' +
       '<td>' + (bw ? bw.wt : '–') + '</td></tr>';
   }
   return s + '</table></div>';
@@ -2011,7 +2248,7 @@ function settings() {
   var np = window.Notification ? Notification.permission : 'n/a';
   return '<div class="hero"><h1>⚙️ Settings</h1><div class="s">💾 Saved automatically in your browser · Started ' + esc(S.start) + '</div></div>' +
     '<div class="card"><h2>🔔 Alarms</h2>' +
-      '<div class="row"><button class="b" onclick="ring(AL[13])">Test Gym Alarm</button><button class="b g" onclick="notif()">Notifications (' + np + ')</button></div>' +
+      '<div class="row"><button class="b" onclick="ring(AL[12])">Test Training Alarm</button><button class="b g" onclick="notif()">Notifications (' + np + ')</button></div>' +
       '<div class="row"><button class="b w" onclick="ics()">📅 Download calendar alarms (.ics)</button></div>' +
       '<div class="mu">Open the .ics file on your phone to add all daily alarms to Google or Apple Calendar for 6 months.</div>' +
     '</div>' +
