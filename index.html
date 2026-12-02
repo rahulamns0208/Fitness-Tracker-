@@ -91,7 +91,7 @@ td,th{padding:7px 5px;text-align:left;border-bottom:1px solid var(--bd)}
 textarea{width:100%;height:105px;font-size:12.5px}
 svg text{fill:var(--mu);font-size:10px}.rg svg text{fill:currentColor}
 #md{position:fixed;inset:0;background:rgba(8,12,24,.8);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:60;padding:14px;overflow-y:auto}
-#md .bx{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;text-align:center;max-width:450px;width:100%;max-height:92vh;overflow-y:auto;animation:pop .25s ease}
+#md .bx{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;text-align:center;max-width:460px;width:100%;max-height:92vh;overflow-y:auto;animation:pop .25s ease}
 #md .big{font-size:60px;animation:sh .6s infinite alternate}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
 @keyframes sh{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
@@ -190,39 +190,47 @@ details{margin-top:10px}summary{padding:6px 0}
 .phase-badge.ecc{color:#a78bfa;border-color:rgba(167,139,250,.5)}
 .anim-bar{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:7px}
 .anim-btn{
-// Weekly Split Schedule starting Tuesday Dec 1, 2026
-var WK = {
-  2: ['Chest & Triceps (17 exercises)', '13 BODYCRAFT Chest presses/flyes + 4 Triceps exercises'],
-  3: ['Back & Biceps (11 exercises)', '7 BODYCRAFT Back rows/pulldowns/pullovers + 4 Biceps curls'],
-  4: ['Rest + Walk (Active Recovery)', '8,000–10,000 steps outdoor/treadmill walk, mobility & hydration'],
-  5: ['Legs & Shoulders (22 exercises)', '8 BODYCRAFT Leg moves + 11 Shoulder moves + 3 Functional drills'],
-  6: ['Arms & Abs (12 exercises)', '8 BODYCRAFT Arms (4 Biceps + 4 Triceps) + 4 Core/Abs exercises'],
-  0: ['Full Rest Day', 'Complete muscle recovery, weekly weigh-in & waist check, bulk meal prep'],
-  1: ['Cardio & Kegel (Monday)', 'Brisk walk/run/cycling cardio + Pelvic Floor Kegel routine (Veg day)']
-};
+  font:inherit;font-size:11px;font-weight:600;padding:5px 9px;border-radius:8px;
+  border:1px solid var(--bd);background:var(--bg);color:var(--mu);cursor:pointer;
+}
+.anim-btn.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pdf-meta{
+  text-align:left;background:var(--bg);border:1px solid var(--bd);
+  border-radius:12px;padding:9px 11px;font-size:12px;margin-bottom:8px;
+}
+.cue-steps{display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px}
+.cue-step{
+  font-size:12px;padding:6px 10px;border-radius:10px;border:1px solid var(--bd);
+  background:var(--bg);color:var(--mu);transition:all .2s ease;
+}
+.cue-step.active{
+  background:var(--card);color:var(--tx);border-color:var(--ac);
+  box-shadow:0 2px 10px rgba(91,91,240,.14);
+}
+.do-avoid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;margin-bottom:12px;font-size:11.5px}
+.do-box{background:rgba(23,165,102,.08);border:1px solid rgba(23,165,102,.3);border-radius:10px;padding:8px}
+.avoid-box{background:rgba(224,89,42,.08);border:1px solid rgba(224,89,42,.3);border-radius:10px;padding:8px}
 
-// Daily Schedule & Alarms tailored to Tue/Wed/Fri/Sat strength + Thu Walk + Sun Full Rest + Mon Cardio & Kegel
-var AL = [
-  {id:'a1', t:'06:45', e:'⏰', n:'Wake up', m:'Drink a glass of water, quick stretch. Up and at it!'},
-  {id:'a2', t:'06:55', e:'🍱', n:'Grab your packed box', m:'Breakfast, lunch, snack, water bottle, creatine.'},
-  {id:'a3', t:'07:15', e:'👔', n:'Get dressed', m:'25 minutes left to be ready.'},
-  {id:'a4', t:'07:40', e:'🚪', n:'Ready, leave now', m:'Bag, earphones, ID, food box. Go!'},
-  {id:'a5', t:'09:00', e:'🍳', n:'Breakfast time', m:'Eat your packed breakfast and take creatine (3–5 g).'},
-  {id:'a6', t:'10:30', e:'🥜', n:'Mid-morning snack', m:'Fruit plus nuts or roasted chana.'},
-  {id:'a7', t:'11:45', e:'💧', n:'Water check', m:'Finish glass number 5 or 6 by now.'},
-  {id:'a8', t:'13:00', e:'🍛', n:'Lunch', m:'Protein first, then carbs. Eat slowly.'},
-  {id:'a9', t:'14:00', e:'🚶', n:'Walk 10 minutes', m:'Short walk after lunch and drink water.'},
-  {id:'a10', t:'15:30', e:'💧', n:'Water check', m:'Aim for 9 glasses by evening.'},
-  {id:'a11', t:'16:30', e:'🥤', n:'Evening protein', m:'Whey, boiled eggs, sprouts or curd.'},
-  {id:'a12', t:'19:00', e:'🏁', n:'Work done, head out', m:'Walk or take stairs where you can.'},
-  {id:'a13', t:'19:45', e:'🏋️', n:'BODYCRAFT Strength Training', m:'Select your exercises for today and log sets, weight & reps.', days:[2, 3, 5, 6]},
-  {id:'a14', t:'19:45', e:'🚶', n:'Thursday Rest + Walk', m:'Active recovery: hit 8,000–10,000 brisk walking steps & stretch.', days:[4]},
-  {id:'a15', t:'19:45', e:'🏃', n:'Monday Cardio & Kegel Session', m:'Complete 30–45 min cardio + 3×10–15 Pelvic Floor Kegel holds.', days:[1]},
-  {id:'a16', t:'21:15', e:'🍽️', n:'Dinner', m:'Protein plus roti or rice plus sabzi.'},
-  {id:'a17', t:'22:00', e:'🍱', n:'Prep tomorrow’s box', m:'Pack breakfast, lunch and snack for the office.'},
-  {id:'a18', t:'22:45', e:'😴', n:'Sleep time', m:'Phone down. 8 hours = muscle growth.'},
-  {id:'a19', t:'08:00', e:'⚖️', n:'Sunday Full Rest, Weigh-in & Prep', m:'Complete rest day: log weight & waist in Report, then prep meals.', days:[0]}
-];
+@media print{
+  body{background:#fff!important;color:#111!important}
+  nav,#ts,#md,.b,input[type=date]{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .card,.hero{box-shadow:none;break-inside:avoid;border:1px solid #ddd}
+  .hero{color:#111;background:#eee!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="v"></div></div>
+<nav id="nav"></nav>
+<div id="md"></div>
+<div id="ts"></div>
+
+<script>
+// Core Storage Keys & Constants
+var K = 'fit_tracker_v5';
+var DEFAULT_START = '2026-12-01'; // Tuesday, Dec 1, 2026 = Day 1 of 180
+var DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 var WEEK_ORDER = [2, 3, 4, 5, 6, 0, 1]; // Tue -> Wed -> Thu -> Fri -> Sat -> Sun -> Mon
 
 function pad(n) { return String(n).padStart(2, '0'); }
@@ -258,22 +266,28 @@ var vd = null;
 var fsq = '';
 var fqv = 1;
 
-// Load saved state safely from localStorage
+// Load & migrate saved state safely from localStorage
 try {
-  var raw = localStorage.getItem(K) || localStorage.getItem('fit_tracker_v3') || localStorage.getItem('fit_tracker_v2') || localStorage.getItem('fit_tracker_v1');
+  var raw = localStorage.getItem(K) || localStorage.getItem('fit_tracker_v4') || localStorage.getItem('fit_tracker_v3') || localStorage.getItem('fit_tracker_v2') || localStorage.getItem('fit_tracker_v1');
   if (raw) {
     var parsed = JSON.parse(raw);
-    for (var k0 in parsed) S[k0] = parsed[k0];
-    S.log = S.log || {};
-    S.lifts = S.lifts || {};
-    S.sel = S.sel || {};
-    S.customEx = S.customEx || {};
+    if (parsed && typeof parsed === 'object') {
+      for (var k0 in parsed) S[k0] = parsed[k0];
+    }
+    S.log = (S.log && typeof S.log === 'object') ? S.log : {};
+    S.lifts = (S.lifts && typeof S.lifts === 'object') ? S.lifts : {};
+    S.sel = (S.sel && typeof S.sel === 'object') ? S.sel : {};
+    S.customEx = (S.customEx && typeof S.customEx === 'object') ? S.customEx : {};
     S.body = Array.isArray(S.body) ? S.body : [];
-    S.off = S.off || {};
+    S.off = (S.off && typeof S.off === 'object') ? S.off : {};
     var hasHistory = Object.keys(S.log).length || Object.keys(S.lifts).length || S.body.length;
-    if (!S.start || (!hasHistory && !S.ts)) S.start = DEFAULT_START;
+    if (!S.start || !/^\d{4}-\d{2}-\d{2}$/.test(S.start) || (!hasHistory && !S.ts)) {
+      S.start = DEFAULT_START;
+    }
   }
-} catch (e) {}
+} catch (e) {
+  S = S0();
+}
 
 // Apply saved theme if present
 try {
@@ -357,18 +371,18 @@ var MENU = {
 };
 function isVeg(w) { return w === 1 || w === 2; }
 
-// Weekly Split Schedule starting Tuesday Dec 1, 2026: Chest on Tue + Alternating Rest + Walk days
+// Exact Weekly Workout Split starting Tuesday Dec 1, 2026
 var WK = {
-  2: ['Chest & Core (17 exercises)', '13 Chest presses/flyes + 4 Core exercises from BODYCRAFT Guide'],
-  3: ['Rest + Walk (Recovery)', 'Active recovery: 8,000–10,000 steps walk, hydration & light mobility'],
-  4: ['Back & Biceps (11 exercises)', '7 Back pulldowns/rows/pullovers + 4 Biceps curls from BODYCRAFT Guide'],
-  5: ['Rest + Walk (Recovery)', 'Active recovery: 30–45 min brisk walk, stretching & protein focus'],
-  6: ['Shoulders & Triceps (15 exercises)', '11 Shoulder presses/raises/rotators + 4 Triceps exercises from BODYCRAFT Guide'],
-  0: ['Legs & Functional (11 exercises)', '8 Leg/Glute exercises + 3 Sports Specific/Functional exercises'],
-  1: ['Full Rest + Walk & Prep', 'Full rest + easy walk, weekly weigh-in, bulk meal prep & Veg day']
+  2: ['Chest & Triceps (17 exercises)', '13 BODYCRAFT Chest presses/flyes + 4 Triceps exercises'],
+  3: ['Back & Biceps (11 exercises)', '7 BODYCRAFT Back rows/pulldowns/pullovers + 4 Biceps curls'],
+  4: ['Rest + Walk (Active Recovery)', '8,000–10,000 steps outdoor/treadmill walk, hydration & mobility'],
+  5: ['Legs & Shoulders (19 exercises)', '8 BODYCRAFT Leg moves + 11 Shoulder & rotator cuff moves'],
+  6: ['Arms & Abs (12 exercises)', '8 BODYCRAFT Arms (4 Biceps + 4 Triceps) + 4 Core/Abs exercises'],
+  0: ['Full Rest Day', 'Complete muscle recovery, weekly weigh-in & waist check, bulk meal prep'],
+  1: ['Cardio & Kegel + Functional', 'Zone 2 walk/run/HIIT + Pelvic Floor Kegel + 3 Sports Specific drills']
 };
 
-// Daily Schedule & Alarms tailored to Tue/Thu/Sat/Sun strength + Wed/Fri/Mon Rest + Walk
+// Daily Schedule & Alarms
 var AL = [
   {id:'a1', t:'06:45', e:'⏰', n:'Wake up', m:'Drink a glass of water, quick stretch. Up and at it!'},
   {id:'a2', t:'06:55', e:'🍱', n:'Grab your packed box', m:'Breakfast, lunch, snack, water bottle, creatine.'},
@@ -382,12 +396,13 @@ var AL = [
   {id:'a10', t:'15:30', e:'💧', n:'Water check', m:'Aim for 9 glasses by evening.'},
   {id:'a11', t:'16:30', e:'🥤', n:'Evening protein', m:'Whey, boiled eggs, sprouts or curd.'},
   {id:'a12', t:'19:00', e:'🏁', n:'Work done, head out', m:'Walk or take stairs where you can.'},
-  {id:'a13', t:'19:45', e:'🏋️', n:'BODYCRAFT Training Time', m:'Select your exercises for today and log sets & reps.', days:[2, 4, 6, 0]},
-  {id:'a14', t:'19:45', e:'🚶', n:'Rest + Walk Recovery', m:'Active recovery day: hit 8,000–10,000 brisk walking steps & stretch.', days:[3, 5, 1]},
-  {id:'a15', t:'21:15', e:'🍽️', n:'Dinner', m:'Protein plus roti or rice plus sabzi.'},
-  {id:'a16', t:'22:00', e:'🍱', n:'Prep tomorrow’s box', m:'Pack breakfast, lunch and snack for the office.'},
-  {id:'a17', t:'22:45', e:'😴', n:'Sleep time', m:'Phone down. 8 hours = muscle growth.'},
-  {id:'a18', t:'08:00', e:'⚖️', n:'Weekly weigh-in & meal prep', m:'Log weight & waist in Report, then prep meals for the week.', days:[1]}
+  {id:'a13', t:'19:45', e:'🏋️', n:'BODYCRAFT Strength Training', m:'Select your exercises for today and log sets, weight & reps.', days:[2, 3, 5, 6]},
+  {id:'a14', t:'19:45', e:'🚶', n:'Thursday Rest + Walk', m:'Active recovery: hit 8,000–10,000 brisk walking steps & stretch.', days:[4]},
+  {id:'a15', t:'19:45', e:'🏃', n:'Monday Cardio & Kegel Session', m:'Complete 30–45 min cardio + Pelvic Floor Kegel + Functional drills.', days:[1]},
+  {id:'a16', t:'21:15', e:'🍽️', n:'Dinner', m:'Protein plus roti or rice plus sabzi.'},
+  {id:'a17', t:'22:00', e:'🍱', n:'Prep tomorrow’s box', m:'Pack breakfast, lunch and snack for the office.'},
+  {id:'a18', t:'22:45', e:'😴', n:'Sleep time', m:'Phone down. 8 hours = muscle growth.'},
+  {id:'a19', t:'08:00', e:'⚖️', n:'Sunday Full Rest, Weigh-in & Prep', m:'Complete rest day: log weight & waist in Report, then prep meals.', days:[0]}
 ];
 
 // Alarm Audio, Modals & Notifications
@@ -426,6 +441,7 @@ function ring(a) {
     }
   } catch (e) {}
   var m = document.getElementById('md');
+  if (!m) return;
   m.style.display = 'flex';
   m.innerHTML =
     '<div class="bx">' +
@@ -441,7 +457,8 @@ function ring(a) {
 
 function cm() {
   stopGuideAnim();
-  document.getElementById('md').style.display = 'none';
+  var m = document.getElementById('md');
+  if (m) m.style.display = 'none';
 }
 
 function snz(id) {
@@ -453,6 +470,7 @@ function snz(id) {
 
 function toast(s) {
   var e = document.getElementById('ts');
+  if (!e) return;
   e.textContent = s;
   e.style.display = 'block';
   clearTimeout(toast.t);
@@ -463,23 +481,25 @@ function mins(t) { var p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
 function active(a, w) { return S.master && !S.off[a.id] && (!a.days || a.days.indexOf(w) >= 0); }
 
 function tick() {
-  var n = new Date(), nm = n.getHours() * 60 + n.getMinutes(), d = ymd(n), w = n.getDay();
-  AL.forEach(function(a) {
-    if (!active(a, w)) return;
-    var df = nm - mins(a.t);
-    if (df >= 0 && df <= 2 && !fired[d + a.id]) {
-      fired[d + a.id] = 1;
-      var f = {};
-      for (var k in fired) if (k.slice(0, 10) === d) f[k] = 1;
-      fired = f;
-      try { localStorage.setItem('fit_fired', JSON.stringify(f)); } catch (e) {}
-      ring(a);
-    }
-  });
-  sn = sn.filter(function(s) {
-    if (Date.now() >= s.t) { ring(s.a); return false; }
-    return true;
-  });
+  try {
+    var n = new Date(), nm = n.getHours() * 60 + n.getMinutes(), d = ymd(n), w = n.getDay();
+    AL.forEach(function(a) {
+      if (!active(a, w)) return;
+      var df = nm - mins(a.t);
+      if (df >= 0 && df <= 2 && !fired[d + a.id]) {
+        fired[d + a.id] = 1;
+        var f = {};
+        for (var k in fired) if (k.slice(0, 10) === d) f[k] = 1;
+        fired = f;
+        try { localStorage.setItem('fit_fired', JSON.stringify(f)); } catch (e) {}
+        ring(a);
+      }
+    });
+    sn = sn.filter(function(s) {
+      if (Date.now() >= s.t) { ring(s.a); return false; }
+      return true;
+    });
+  } catch (e) {}
 }
 setInterval(tick, 15000);
 setTimeout(tick, 1500);
@@ -535,7 +555,8 @@ function weekCnt() {
 function journeyDay(refDateStr) {
   var cur = new Date((refDateStr || ymd(new Date())) + 'T00:00:00');
   var st = new Date((S.start || DEFAULT_START) + 'T00:00:00');
-  return Math.max(1, Math.min(180, Math.floor((cur - st) / 86400000) + 1));
+  var diff = Math.floor((cur - st) / 86400000) + 1;
+  return isNaN(diff) ? 1 : Math.max(1, Math.min(180, diff));
 }
 
 function workoutStreak() {
@@ -663,7 +684,7 @@ function tp() {
   var btnLabel = 'Select today’s exercises';
   if (w === 4) { badge = 'Rest + Walk (8k–10k steps)'; icon = '🚶 '; btnLabel = 'Open Rest + Walk plan'; }
   else if (w === 0) { badge = 'Full Rest & Meal Prep'; icon = '🧘 '; btnLabel = 'View Sunday Recovery'; }
-  else if (w === 1) { badge = 'Cardio & Kegel (7:45 pm)'; icon = '🏃 '; btnLabel = 'Open Cardio & Kegel'; }
+  else if (w === 1) { badge = 'Cardio & Kegel + Functional'; icon = '🏃 '; btnLabel = 'Open Cardio & Kegel'; }
   return '<div class="card"><h2>📌 Today’s plan</h2>' +
     '<div class="row"><b>' + icon + WK[w][0] + '</b><span class="mu">' + badge + '</span></div>' +
     '<div class="row"><b>' + (isVeg(w) ? '🥬 Veg day' : '🍗 Non-veg day') + '</b></div>' +
@@ -674,7 +695,7 @@ function tp() {
     '</div></div>';
 }
 
-// DIET / FOOD TAB (ICMR-NIN IFCT 2017 Precision Entry + Quick Indian Food List + Meal Plan)
+// FOOD / DIET TAB (Precision Per-100g Entry + Searchable Food List + 7-Day Meal Plan)
 function addPrecisionFood() {
   var n = document.getElementById('pn').value.trim();
   var g = +document.getElementById('pg').value;
@@ -823,7 +844,7 @@ function diet() {
   return s;
 }
 
-// BODYCRAFT ANIMATED BIOMECHANICS SVG ENGINE (All 52 Exercises + Recovery Walks)
+// BODYCRAFT ANIMATED BIOMECHANICS SVG ENGINE (All 52 Exercises + Cardio & Kegel)
 var SVG_UID = 0;
 function gymScene(pose, phase) {
   var p = (typeof phase === 'number' && !isNaN(phase)) ? Math.max(0, Math.min(1, phase)) : 0.72;
@@ -863,17 +884,15 @@ function gymScene(pose, phase) {
     '<rect width="240" height="150" fill="url(#' + spotId + ')"/>' +
     '<rect x="36" y="4" width="44" height="3" rx="1.5" fill="#bae6fd" opacity="0.5"/>' +
     '<rect x="160" y="4" width="44" height="3" rx="1.5" fill="#bae6fd" opacity="0.5"/>' +
-    // BODYCRAFT Multi-Gym Frame Tower Silhouette
     '<rect x="44" y="12" width="12" height="102" rx="2" fill="#1e293b" stroke="#334155" stroke-width="1"/>' +
     '<rect x="46" y="34" width="8" height="44" fill="#334155"/>' +
     '<rect x="0" y="114" width="240" height="36" fill="#090e17"/>' +
     '<line x1="0" y1="114" x2="240" y2="114" stroke="#334155" stroke-width="1"/>';
 
-  var sk = 'url(#' + skinId + ')', tk = 'url(#' + tankId + ')', pl = 'url(#' + plateId + ')', ms = 'url(#' + muscleId + ')', arr = 'url(#arr_' + uid + ')';
+  var sk = 'url(#' + skinId + ')', tk = 'url(#' + tankId + ')', ms = 'url(#' + muscleId + ')', arr = 'url(#arr_' + uid + ')';
   var body = '';
 
   switch (pose) {
-    // CHEST PRESSES (Bench Press, Cable Bench, Converging Bench, Self-Stabilizing Press)
     case 'chest_press':
     case 'cable_press':
     case 'conv_press':
@@ -898,7 +917,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // INCLINE PRESSES (Incline Bench, Cable Incline, Converging Incline)
     case 'inc_press':
     case 'cable_inc':
     case 'conv_inc': {
@@ -921,7 +939,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // DECLINE PRESSES (Decline Bench, Cable Decline, Converging Decline)
     case 'dec_press':
     case 'cable_dec':
     case 'conv_dec': {
@@ -940,7 +957,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // CHEST FLYES (Cable Pec Fly, Cable Incline Fly, Cable Low Fly)
     case 'pec_fly':
     case 'inc_fly':
     case 'low_fly': {
@@ -961,7 +977,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // SHOULDERS (Shoulder Press, Cable Shoulder Press, Converging Shoulder Press)
     case 'sh_press':
     case 'cable_sh':
     case 'conv_sh': {
@@ -981,7 +996,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // LATERAL & FRONT RAISES (Cable Lateral, Cable Front, Standing Cable Lateral, Standing Front)
     case 'lat_raise':
     case 'front_raise':
     case 'st_lat':
@@ -1002,7 +1016,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // UPRIGHT ROW & SHRUGS
     case 'upright_row':
     case 'shrugs': {
       var uY = pose === 'shrugs' ? lerp(84, 74) : lerp(84, 46);
@@ -1020,7 +1033,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // ROTATOR CUFF (External Rotator, Internal Rotator)
     case 'rotator': {
       var rHandX = lerp(116, 156);
       body =
@@ -1033,7 +1045,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // BACK (Lat Pull Down, Low Cable Row, Mid Row, One Arm Row, Front Lat Pullover, Seated Mid Row, Self-Stabilizing Mid Row)
     case 'lat_pull': {
       var barY = lerp(22, 48);
       var handX = lerp(84, 78);
@@ -1086,7 +1097,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // ARMS: BICEPS & TRICEPS
     case 'cable_curl':
     case 'bar_curl':
     case 'mid_curl': {
@@ -1155,7 +1165,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // CORE (Ab Crunch, Reverse Crunch, Oblique Twist, Side Bends)
     case 'ab_crunch': {
       var crX = lerp(98, 128);
       var crY = lerp(34, 54);
@@ -1193,7 +1202,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // LEGS (Leg Extension, Standing Leg Curl, Seated Leg Curl, Leg Press, Calf Raise, Hip Adduction, Hip Abduction, Glute Kick)
     case 'leg_ext': {
       var ftX = lerp(128, 166);
       var ftY = lerp(110, 82);
@@ -1247,7 +1255,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // SPORTS SPECIFIC / FUNCTIONAL (Golf Swing, Tennis Swing, Baseball Pitch)
     case 'golf':
     case 'tennis':
     case 'baseball': {
@@ -1264,7 +1271,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // REST + WALK RECOVERY
     case 'walk': {
       var w1 = lerp(142, 96);
       var w2 = lerp(96, 142);
@@ -1278,7 +1284,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // CARDIO RUN / CYCLING
     case 'cardio': {
       var r1 = lerp(154, 86);
       var r2 = lerp(86, 154);
@@ -1294,7 +1299,6 @@ function gymScene(pose, phase) {
       break;
     }
 
-    // PELVIC FLOOR & KEGEL EXERCISE (Animated Diaphragmatic Breath + Pelvic Floor Lift & Release)
     case 'kegel': {
       var pfLift = lerp(92, 82);
       var chestExp = lerp(14, 17);
@@ -1338,7 +1342,6 @@ function pillClass(m) {
 // ALL 52 EXERCISES FROM THE BODYCRAFT EXERCISE GUIDE PDF + WALK + FULL REST + CARDIO & KEGEL
 var LIB = {
   'Tue — Chest & Triceps (17)': [
-    // 13 Chest Exercises (PDF Pages 6–18)
     {id:'bc01', n:'Bench Press', m:'Chest', s:'2–3 × 6–12', p:'chest_press',
       pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
       v:'Use an underhand grip or a neutral grip. Changing the grip emphasizes different areas of the chest.',
@@ -1391,7 +1394,6 @@ var LIB = {
       pm:'Pectorals Major and Minor (chest), Anterior Deltoids (shoulder), Triceps (back of the arm)',
       v:'Perform with both arms simultaneously or one arm at a time.',
       c:'Set seat back vertical and Functional Training Arms to a low position (holes 4, 5, or 6). Bring handles up and together to chest height, then lower slowly.'},
-    // 4 Triceps Exercises (PDF Pages 44–47)
     {id:'bc36', n:'Triceps Pushdown', m:'Triceps', s:'2–3 × 8–12', p:'tri_push',
       pm:'Triceps (back of arm), Brachioradialis (forearms)',
       v:'Use an underhand grip or perform one arm at a time with a single handle.',
@@ -1411,7 +1413,6 @@ var LIB = {
   ],
 
   'Wed — Back & Biceps (11)': [
-    // 7 Back Exercises (PDF Pages 32–38)
     {id:'bc25', n:'Lat Pull Down', m:'Back', s:'2–3 × 6–12', p:'lat_pull',
       pm:'Latissimus Dorsi (mid back), Rhomboideus (upper back), Trapezius (upper back), Biceps (front of arm)',
       v:'Underhand grip, narrow grip, or single-arm pulldown using a single handle.',
@@ -1440,7 +1441,6 @@ var LIB = {
       pm:'Latissimus Dorsi (mid back), Rhomboideus, Trapezius, Rear Deltoids, Biceps',
       v:'Use an underhand grip while standing in an athletic semi-squat stance.',
       c:'Attach straight bar to mid pulley, stand in front of machine without bench support so core stabilizes your spine, and pull bar straight back.'},
-    // 4 Biceps Exercises (PDF Pages 40–43)
     {id:'bc32', n:'Cable Arm Curl', m:'Biceps', s:'2–3 × 8–12', p:'cable_curl',
       pm:'Biceps (front of arm), Brachioradialis (forearms)',
       v:'Overhand grip, neutral hammer grip, wrist twist, varied arm width, or one arm at a time.',
@@ -1474,8 +1474,7 @@ var LIB = {
       c:'Hold gentle stretches for 30 seconds per side without bouncing.'}
   ],
 
-  'Fri — Legs & Shoulders (22)': [
-    // 8 Leg Exercises (PDF Pages 54–61)
+  'Fri — Legs & Shoulders (19)': [
     {id:'bc44', n:'Leg Extension', m:'Legs', s:'2–3 × 10–15', p:'leg_ext',
       pm:'Quadriceps (front of upper leg)',
       v:'Perform bilaterally or one leg at a time to correct strength imbalances.',
@@ -1508,7 +1507,6 @@ var LIB = {
       pm:'Gluteus Maximus (butt), Hamstrings (back of upper legs)',
       v:'Keep pelvis tilted slightly forward and pause 1 second at peak glute contraction.',
       c:'Stand facing machine with ankle strap on one leg, hold seat back or press arm for support, and extend hip backward smoothly.'},
-    // 11 Shoulder Exercises (PDF Pages 20–30)
     {id:'bc14', n:'Shoulder Press', m:'Shoulders', s:'2–3 × 6–12', p:'sh_press',
       pm:'Deltoids (shoulder), Triceps (back of arm)',
       v:'Adjust seat back angle across SHOULDER holes to match your natural overhead pressing path.',
@@ -1552,24 +1550,10 @@ var LIB = {
     {id:'bc24', n:'Internal Rotator', m:'Shoulders', s:'2–3 × 12–20', p:'rotator',
       pm:'Deltoids (shoulder), Rotator Cuff',
       v:'Use a rolled towel between elbow and ribs to isolate subscapularis rotation.',
-      c:'Stand beside machine with Functional Training Arm at elbow height. Grasp handle with inside arm in neutral grip and rotate forearm inward across midsection.'},
-    // 3 Sports Specific / Functional Exercises (PDF Pages 63–65)
-    {id:'bc52', n:'Golf Swing', m:'Functional', s:'2–3 × 10–15', p:'golf',
-      pm:'Core Rotators, Obliques, Shoulders, Lats, Hips',
-      v:'Position Functional Training Arm at low, mid, or high heights to train different swing planes.',
-      c:'Attach single handle or short bar to one Functional Training Arm, assume golf stance beside machine, and rotate through a controlled swing path.'},
-    {id:'bc53', n:'Tennis Swing', m:'Functional', s:'2–3 × 10–15', p:'tennis',
-      pm:'Core Rotators, Deltoids, Pectorals, Upper Back, Forearms',
-      v:'Train both forehand and backhand stances at varied Functional Training Arm heights.',
-      c:'Attach single handle or short bar to one Functional Training Arm, assume tennis stance, and swing smoothly with controlled deceleration.'},
-    {id:'bc54', n:'Baseball Pitch', m:'Functional', s:'2–3 × 10–15', p:'baseball',
-      pm:'Shoulder Rotators, Chest, Core, Lats, Triceps',
-      v:'Attach single handle to high pulley to emphasize the downward follow-through motion.',
-      c:'Attach single handle to mid pulley, stand in front of machine, and drive through a controlled throwing motion while maintaining balance.'}
+      c:'Stand beside machine with Functional Training Arm at elbow height. Grasp handle with inside arm in neutral grip and rotate forearm inward across midsection.'}
   ],
 
   'Sat — Arms & Abs (12)': [
-    // 4 Biceps Exercises (PDF Pages 40–43)
     {id:'bc32_sat', n:'Cable Arm Curl', m:'Biceps', s:'2–3 × 8–12', p:'cable_curl',
       pm:'Biceps (front of arm), Brachioradialis (forearms)',
       v:'Overhand grip, neutral hammer grip, wrist twist, varied arm width, or one arm at a time.',
@@ -1586,7 +1570,6 @@ var LIB = {
       pm:'Biceps (front of arm), Brachioradialis (forearms)',
       v:'Keep elbows elevated at shoulder level for intense bicep peak isolation.',
       c:'Sit facing the back of the machine using the straight bar attached to the mid pulley, lean back slightly, and curl bar toward your face.'},
-    // 4 Triceps Exercises (PDF Pages 44–47)
     {id:'bc36_sat', n:'Triceps Pushdown', m:'Triceps', s:'2–3 × 8–12', p:'tri_push',
       pm:'Triceps (back of arm), Brachioradialis (forearms)',
       v:'Use an underhand grip or perform one arm at a time with a single handle.',
@@ -1603,7 +1586,6 @@ var LIB = {
       pm:'Triceps (back of arm), Brachioradialis (forearms)',
       v:'Use a neutral, underhand, or overhand grip on the single handle.',
       c:'Set one Functional Training Arm low with single handle, bend at waist near horizontal, lock upper arm at your side, and extend forearm backward.'},
-    // 4 Core / Abs Exercises (PDF Pages 49–52)
     {id:'bc38', n:'Ab Crunch', m:'Core / Abs', s:'2–3 × 12–20', p:'ab_crunch',
       pm:'Abdominals (stomach)',
       v:'Vary tempo with a 2-second pause at full abdominal contraction.',
@@ -1633,7 +1615,7 @@ var LIB = {
       c:'Keep intensity low and restorative; avoid heavy exertion today.'}
   ],
 
-  'Mon — Cardio & Kegel': [
+  'Mon — Cardio & Kegel + Functional': [
     {id:'ck1', n:'Pelvic Floor Kegel Holds (Slow-Twitch)', m:'Kegel', s:'3 × 10–15 reps', p:'kegel',
       pm:'Pelvic Floor Muscles (Pubococcygeus), Deep Core Transversus Abdominis',
       v:'Perform lying down with knees bent, seated upright, or standing.',
@@ -1646,20 +1628,31 @@ var LIB = {
       pm:'Pelvic Floor, Gluteus Maximus, Deep Core',
       v:'Hold a small pillow or towel gently between knees for adductor-pelvic synergy.',
       c:'Lie on back with knees bent, exhale to engage pelvic floor first, lift hips into a glute bridge for 3 seconds, then lower and fully relax pelvic floor.'},
-    {id:'cd1', n:'Steady-State Brisk Walk / Jog', m:'Cardio', s:'35–45 min', p:'cardio',
+    {id:'cd1', n:'Steady-State Brisk Walk / Zone 2 Run', m:'Cardio', s:'35–45 min', p:'cardio',
       pm:'Cardiovascular System, Calves, Hamstrings, Glutes',
       v:'Outdoor brisk walk/run or treadmill incline walk (5–8% incline at 5.5–6.5 km/h).',
       c:'Keep heart rate in Zone 2 conversational pace to burn fat and boost stamina on your Monday Veg day.'},
-    {id:'cd2', n:'Interval Walk-Run or Stationary Cycling', m:'Cardio', s:'25–30 min', p:'cardio',
+    {id:'cd2', n:'Interval Walk-Run or HIIT Cycling', m:'Cardio', s:'25–30 min', p:'cardio',
       pm:'Heart & Lungs, Quadriceps, Calves, Endurance',
       v:'Alternate 2 minutes brisk pace with 1 minute faster jog/pedal for 8–10 rounds.',
-      c:'Warm up 5 minutes easy, complete intervals with upright posture, and cool down 5 minutes.'}
+      c:'Warm up 5 minutes easy, complete intervals with upright posture, and cool down 5 minutes.'},
+    {id:'bc52', n:'Golf Swing', m:'Functional', s:'2–3 × 10–15', p:'golf',
+      pm:'Core Rotators, Obliques, Shoulders, Lats, Hips',
+      v:'Position Functional Training Arm at low, mid, or high heights to train different swing planes.',
+      c:'Attach single handle or short bar to one Functional Training Arm, assume golf stance beside machine, and rotate through a controlled swing path.'},
+    {id:'bc53', n:'Tennis Swing', m:'Functional', s:'2–3 × 10–15', p:'tennis',
+      pm:'Core Rotators, Deltoids, Pectorals, Upper Back, Forearms',
+      v:'Train both forehand and backhand stances at varied Functional Training Arm heights.',
+      c:'Attach single handle or short bar to one Functional Training Arm, assume tennis stance, and swing smoothly with controlled deceleration.'},
+    {id:'bc54', n:'Baseball Pitch', m:'Functional', s:'2–3 × 10–15', p:'baseball',
+      pm:'Shoulder Rotators, Chest, Core, Lats, Triceps',
+      v:'Attach single handle to high pulley to emphasize the downward follow-through motion.',
+      c:'Attach single handle to mid pulley, stand in front of machine, and drive through a controlled throwing motion while maintaining balance.'}
   ]
 };
 
 var DAYS = Object.keys(LIB);
-// Map JS Date.getDay() (0=Sun..6=Sat) to index in DAYS array (Tue=0, Wed=1, Thu=2, Fri=3, Sat=4, Sun=5, Mon=6)
-var dm = {2: 0, 3: 1, 4: 2, 5: 3, 6: 4, 0: 5, 1: 6};
+var dm = {2: 0, 3: 1, 4: 2, 5: 3, 6: 4, 0: 5, 1: 6}; // Tue=0, Wed=1, Thu=2, Fri=3, Sat=4, Sun=5, Mon=6
 
 function allBodycraftExercises() {
   var out = [];
@@ -1696,7 +1689,7 @@ function findEx(idOrName) {
 
 function getSel(dayName) {
   var byDate = S.sel[date] || (S.sel[date] = {});
-  if (!byDate[dayName]) byDate[dayName] = [];
+  if (!Array.isArray(byDate[dayName])) byDate[dayName] = [];
   return byDate[dayName];
 }
 
@@ -1763,7 +1756,7 @@ function addCustomEx(dayIdx) {
   toast('Added & selected ' + name);
 }
 
-// Interactive Animated Form Guide Controller (Play/Pause, Speed, Phase Scrubbing & BODYCRAFT Details)
+// Interactive Animated Form Guide Controller
 var GA = {raf: null, playing: true, speed: 1, t: 0, last: 0, ex: null};
 
 function stopGuideAnim() {
@@ -1868,6 +1861,7 @@ function openFormGuide(exId) {
   GA.last = 0;
 
   var m = document.getElementById('md');
+  if (!m) return;
   m.style.display = 'flex';
   m.innerHTML =
     '<div class="bx">' +
@@ -1929,7 +1923,6 @@ function setLift(exId, f, v) {
 function workout() {
   if (wday === null) wday = dm[dow()] !== undefined ? dm[dow()] : 0;
   var dayName = DAYS[wday];
-  var isWalkOrRecovery = (wday === 2 || wday === 5 || wday === 6);
   var dayList = LIB[dayName].concat((S.customEx || {})[dayName] || []);
   var baseList = wall ? allBodycraftExercises() : dayList;
   var selIds = getSel(dayName);
@@ -1948,7 +1941,6 @@ function workout() {
   var s = '<div class="hero"><h1>🏋️ BODYCRAFT 52-Exercise Builder</h1>' +
     '<div class="s">Tue Chest+Tri · Wed Back+Bi · Thu Rest+Walk · Fri Legs+Sh · Sat Arms+Abs · Sun Rest · Mon Cardio+Kegel. Tap <b>+ Select for Today</b>.</div></div>';
 
-  // Day Selector & Date Bar
   s += '<div class="card"><div class="row" style="margin-top:0">' +
     '<select onchange="wday=+this.value;wfilt=\'All\';wall=false;show()">';
   DAYS.forEach(function(d, i) {
@@ -1995,7 +1987,7 @@ function workout() {
     });
   }
 
-  // Section 2: BODYCRAFT Exercise Library Browser (Day-Specific or All 52 Exercises)
+  // Section 2: BODYCRAFT Exercise Library Browser
   s += '<div class="row" style="margin:18px 0 4px">' +
     '<h2 style="margin:0">📚 ' + (wall ? 'All 52 BODYCRAFT Exercises' : esc(dayName)) + ' (' + filteredList.length + ')</h2>' +
     '<button class="cue-btn" onclick="wall=!wall;wfilt=\'All\';show()">' + (wall ? 'Show Day Only' : 'Browse All 52 PDF Exercises') + '</button>' +
@@ -2112,7 +2104,7 @@ function an() {
   if (wk < 4) I.push('🏋️ ' + wk + ' sessions completed in the last 7 days. Stay consistent with your lifting + walk split!');
   if (sl && sl < 7) I.push('😴 Sleep averages ' + sl + ' h. Aim for 7–8 for recovery.');
   if (wa && wa < 9) I.push('💧 Water is low. Try 12 glasses (3 L).');
-  if (st && st < 7000) I.push('👟 Steps are low. Use Wed, Fri & Mon Rest + Walk days to hit 8k–10k steps.');
+  if (st && st < 7000) I.push('👟 Steps are low. Use Thu Rest + Walk & Mon Cardio days to hit 8k–10k steps.');
 
   var wt = S.body.filter(function(b) { return b.wt; }), wz = S.body.filter(function(b) { return b.waist; }), bd = '';
   if (wt.length > 1) {
@@ -2206,7 +2198,7 @@ function progress() {
   return s + '</table></div>';
 }
 
-// SETTINGS TAB (Blob Downloads, Clipboard Copy & Inline Modal Confirmation)
+// SETTINGS TAB
 function dlFile(name, data, mime) {
   try {
     var blob = new Blob([data], {type: mime || 'text/plain;charset=utf-8'});
@@ -2304,6 +2296,7 @@ function restore() {
 
 function askReset() {
   var m = document.getElementById('md');
+  if (!m) return;
   m.style.display = 'flex';
   m.innerHTML =
     '<div class="bx">' +
